@@ -46,11 +46,39 @@ public class KstViewModel {
         if (jadwal.getSisaKuota() <= 0) {
             return "Kuota kelas sudah penuh.";
         }
+        List<KstDetail> krsAktif = kstDao.findDetailsByNimActivePeriode(nim);
+        int totalSks = hitungTotalSks(krsAktif);
+        if (totalSks + jadwal.getSks() > 24) {
+            return "Total SKS melebihi batas maksimal 24 SKS.";
+        }
+        for (KstDetail kd : krsAktif) {
+            if (kd.getKodeMk() != null && kd.getKodeMk().equalsIgnoreCase(jadwal.getKodeMk())) {
+                return "Anda sudah mengambil mata kuliah " + jadwal.getNamaMk() + " pada kelas lain.";
+            }
+            if (isJadwalBentrok(kd, jadwal)) {
+                return "Jadwal bentrok dengan mata kuliah " + kd.getNamaMk() + " (" + kd.getHari() + " " + kd.getJamFormatted() + ").";
+            }
+        }
         KstDetail detail = new KstDetail();
         detail.setIdKst(kst.getIdKst());
         detail.setIdJadwal(idJadwal);
         kstDao.insertDetail(detail);
         return null; // null berarti sukses
+    }
+
+    private boolean isJadwalBentrok(KstDetail kd, Jadwal jadwal) {
+        if (kd.getHari() == null || jadwal.getHari() == null) {
+            return false;
+        }
+        if (!kd.getHari().equalsIgnoreCase(jadwal.getHari())) {
+            return false;
+        }
+        if (kd.getJamMulai() == null || kd.getJamSelesai() == null
+                || jadwal.getJamMulai() == null || jadwal.getJamSelesai() == null) {
+            return false;
+        }
+        return kd.getJamMulai().isBefore(jadwal.getJamSelesai())
+                && jadwal.getJamMulai().isBefore(kd.getJamSelesai());
     }
 
     public boolean batalkanJadwal(String nim, int idJadwal) throws SQLException {

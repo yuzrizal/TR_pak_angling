@@ -7,10 +7,12 @@ package siasat.view;
 import java.sql.SQLException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import siasat.model.Jadwal;
 import siasat.model.KstDetail;
@@ -589,6 +591,16 @@ public class MahasiswaFrame extends javax.swing.JFrame {
             return;
         }
         Tugas tugas = listTugas.get(row);
+        if (tugas.getBatasKumpul() != null && LocalDateTime.now().isAfter(tugas.getBatasKumpul())) {
+            int confirm = JOptionPane.showConfirmDialog(
+                    this,
+                    "Tenggat waktu tugas sudah lewat (" + tugas.getBatasKumpul().format(DT_FMT) + "). Tetap kumpulkan?",
+                    "Konfirmasi",
+                    JOptionPane.YES_NO_OPTION);
+            if (confirm != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
         try {
             String err = penilaianViewModel.kumpulkanTugas(mhs.getNim(), tugas.getIdTugas(), jawaban);
             if (err != null) {
@@ -620,6 +632,13 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         txtSKS.setEditable(false);
         txtNamaTugas.setEditable(false);
 
+        makeTableReadOnly(TblJadwalHariIni);
+        makeTableReadOnly(TblKRS);
+        makeTableReadOnly(TblMatakuliah);
+        makeTableReadOnly(TblJadwalKelas);
+        makeTableReadOnly(jTable3);
+        makeTableReadOnly(TblPengumpulanTugas);
+
         BtnTambahKrs.addActionListener(e -> handleTambahKrs());
         BtnBatalkanIkut.addActionListener(e -> handleBatalkanKrs());
         BtnnAbsensi.addActionListener(e -> handleAbsensi());
@@ -633,12 +652,35 @@ public class MahasiswaFrame extends javax.swing.JFrame {
             if (!e.getValueIsAdjusting()) {
                 int row = TblPengumpulanTugas.getSelectedRow();
                 if (row >= 0 && row < listTugas.size()) {
-                    txtNamaTugas.setText(listTugas.get(row).getJudul());
+                    Tugas selected = listTugas.get(row);
+                    txtNamaTugas.setText(selected.getJudul());
+                    String existingJawaban = "";
+                    for (PengumpulanTugas pt : listPengumpulan) {
+                        if (pt.getIdTugas() == selected.getIdTugas()) {
+                            existingJawaban = pt.getJawaban() != null ? pt.getJawaban() : "";
+                            break;
+                        }
+                    }
+                    txtJawaban.setText(existingJawaban);
                 }
             }
         });
 
         loadMahasiswaData();
+    }
+
+    private void makeTableReadOnly(JTable table) {
+        DefaultTableModel old = (DefaultTableModel) table.getModel();
+        String[] cols = new String[old.getColumnCount()];
+        for (int i = 0; i < cols.length; i++) {
+            cols[i] = old.getColumnName(i);
+        }
+        table.setModel(new DefaultTableModel(cols, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
     }
 
     private void loadMahasiswaData() {
@@ -730,7 +772,7 @@ public class MahasiswaFrame extends javax.swing.JFrame {
                 kd.getHari(),
                 kd.getJamFormatted(),
                 kd.getRuang(),
-                "0"
+                String.valueOf(Session.getJumlahKehadiran(kd.getIdJadwal(), nim))
             });
         }
     }
@@ -801,6 +843,10 @@ public class MahasiswaFrame extends javax.swing.JFrame {
             return;
         }
         KstDetail kd = listKrsAktif.get(row);
+        if (kd.getNilaiAngka() != null) {
+            JOptionPane.showMessageDialog(this, "Mata kuliah yang sudah memiliki nilai tidak dapat dibatalkan.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         int confirm = JOptionPane.showConfirmDialog(this,
                 "Batalkan mata kuliah " + kd.getNamaMk() + "?",
                 "Konfirmasi", JOptionPane.YES_NO_OPTION);
@@ -820,21 +866,31 @@ public class MahasiswaFrame extends javax.swing.JFrame {
     }
 
     private void handleAbsensi() {
+        Mahasiswa mhs = Session.getCurrentMahasiswa();
+        if (mhs == null) {
+            return;
+        }
         int row = TblJadwalKelas.getSelectedRow();
         if (row < 0 || row >= listKrsAktif.size()) {
             JOptionPane.showMessageDialog(this, "Pilih jadwal kelas pada tabel terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        int current = 0;
-        Object val = TblJadwalKelas.getValueAt(row, 8);
-        if (val != null) {
-            try {
-                current = Integer.parseInt(val.toString());
-            } catch (NumberFormatException ignored) {
-            }
+        KstDetail kd = listKrsAktif.get(row);
+        if (!Session.isPresensiTerbuka(kd.getIdJadwal())) {
+            JOptionPane.showMessageDialog(this,
+                    "Presensi belum dibuka atau sudah ditutup oleh dosen untuk mata kuliah " + kd.getNamaMk() + ".",
+                    "Presensi Ditutup", JOptionPane.WARNING_MESSAGE);
+            return;
         }
-        TblJadwalKelas.setValueAt(String.valueOf(current + 1), row, 8);
-        JOptionPane.showMessageDialog(this, "Absensi berhasil dicatat untuk " + listKrsAktif.get(row).getNamaMk() + ".", "Absensi", JOptionPane.INFORMATION_MESSAGE);
+        if (Session.hasPresensiSesiIni(kd.getIdJadwal(), mhs.getNim())) {
+            JOptionPane.showMessageDialog(this,
+                    "Anda sudah melakukan presensi pada sesi ini untuk " + kd.getNamaMk() + ".",
+                    "Info Presensi", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        int next = Session.catatPresensiMahasiswa(kd.getIdJadwal(), mhs.getNim());
+        TblJadwalKelas.setValueAt(String.valueOf(next), row, 8);
+        JOptionPane.showMessageDialog(this, "Absensi berhasil dicatat untuk " + kd.getNamaMk() + ".", "Absensi", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private String getHariIndonesia(DayOfWeek day) {

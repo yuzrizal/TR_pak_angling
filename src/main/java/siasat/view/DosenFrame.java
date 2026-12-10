@@ -4,6 +4,8 @@
  */
 package siasat.view;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.sql.SQLException;
@@ -13,7 +15,13 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import siasat.dao.UserDao;
 import siasat.model.Dosen;
@@ -21,6 +29,7 @@ import siasat.model.Jadwal;
 import siasat.model.KstDetail;
 import siasat.model.Mahasiswa;
 import siasat.model.MataKuliah;
+import siasat.model.PengumpulanTugas;
 import siasat.model.PeriodeKuliah;
 import siasat.model.Tugas;
 import siasat.model.User;
@@ -44,6 +53,8 @@ public class DosenFrame extends javax.swing.JFrame {
 
     private List<PeriodeKuliah> listPeriode = new ArrayList<>();
     private List<Jadwal> listJadwalDosen = new ArrayList<>();
+    private List<MataKuliah> listMatkulDosen = new ArrayList<>();
+    private List<KstDetail> listPesertaPresensi = new ArrayList<>();
     private List<KstDetail> listPesertaPenilaian = new ArrayList<>();
     private List<Tugas> listTugasDosen = new ArrayList<>();
 
@@ -870,32 +881,77 @@ public class DosenFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbKelasActionPerformed
 
     private void initCustomLogic() {
+        setLocationRelativeTo(null);
         txtNIDN.setEditable(false);
         txtNamaDosen.setEditable(false);
         txtProdiDosen.setEditable(false);
         txtEmailDosen.setEditable(false);
         txtBatasWaktu.setToolTipText("Format: yyyy-MM-dd HH:mm (contoh: 2026-12-20 23:59)");
-        txtMatkul.setToolTipText("Masukkan Kode MK atau Nama MK yang Anda ampu");
+        txtMatkul.setToolTipText("Cari Kode MK atau Nama MK yang Anda ampu");
+
+        makeTableReadOnly(tabelDashboardJadwal);
+        makeTableReadOnly(tabelJadwal);
+        makeTableReadOnly(tabelMatkul);
+        makeTableReadOnly(tabelMahasiwa);
+        makeTableReadOnly(tabelPresensiMahasiswa);
+        makeTableReadOnly(tabelTugas);
+        makeTableReadOnly(tabelPeriode);
+
+        txtMatkul.getDocument().addDocumentListener(new DocumentListener() {
+            @Override public void insertUpdate(DocumentEvent e) { filterTabelMatkul(); }
+            @Override public void removeUpdate(DocumentEvent e) { filterTabelMatkul(); }
+            @Override public void changedUpdate(DocumentEvent e) { filterTabelMatkul(); }
+        });
 
         cmbPeriode.addActionListener(e -> loadJadwalBySelectedPeriode());
         cmbKelas.addActionListener(e -> loadMahasiswaBySelectedKelas());
+        cmbPresensiMatkul.addActionListener(e -> loadPresensiBySelectedJadwal());
+        btnBukaPresensi.addActionListener(e -> handleBukaPresensi());
         btnLoadMahasiswa.addActionListener(e -> loadPenilaianBySelectedJadwal());
         btnSaveData.addActionListener(e -> handleSaveNilai());
         btnTambah.addActionListener(e -> handleTambahTugas());
         btnSaveChange.addActionListener(e -> handleSaveAccount());
+
+        tabelPresensiMahasiswa.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = tabelPresensiMahasiswa.getSelectedRow();
+                if (row >= 0 && row < listPesertaPresensi.size()) {
+                    handleToggleKehadiranMahasiswa(row);
+                }
+            }
+        });
 
         tabelTugas.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 int row = tabelTugas.getSelectedRow();
                 int col = tabelTugas.getSelectedColumn();
-                if (row >= 0 && row < listTugasDosen.size() && col == 3) {
-                    handleHapusTugas(listTugasDosen.get(row));
+                if (row >= 0 && row < listTugasDosen.size()) {
+                    if (col == 3) {
+                        handleHapusTugas(listTugasDosen.get(row));
+                    } else if (e.getClickCount() == 2) {
+                        handleNilaiPengumpulanTugas(listTugasDosen.get(row));
+                    }
                 }
             }
         });
 
         loadDosenData();
+    }
+
+    private void makeTableReadOnly(JTable table) {
+        DefaultTableModel old = (DefaultTableModel) table.getModel();
+        String[] cols = new String[old.getColumnCount()];
+        for (int i = 0; i < cols.length; i++) {
+            cols[i] = old.getColumnName(i);
+        }
+        table.setModel(new DefaultTableModel(cols, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
     }
 
     private void loadDosenData() {
@@ -915,11 +971,11 @@ public class DosenFrame extends javax.swing.JFrame {
         try {
             listPeriode = jadwalViewModel.getAllPeriode();
             listJadwalDosen = jadwalViewModel.getJadwalByDosen(dosen.getNidn());
-            List<MataKuliah> listMatkul = jadwalViewModel.getMataKuliahByDosen(dosen.getNidn());
+            listMatkulDosen = jadwalViewModel.getMataKuliahByDosen(dosen.getNidn());
             List<Mahasiswa> listMhs = penilaianViewModel.getMahasiswaByDosen(dosen.getNidn());
             listTugasDosen = penilaianViewModel.getTugasByDosen(dosen.getNidn());
 
-            lblMatkul.setText(String.valueOf(listMatkul.size()));
+            lblMatkul.setText(String.valueOf(listMatkulDosen.size()));
             lblMahasiswa.setText(String.valueOf(listMhs.size()));
             lblTugas.setText(String.valueOf(listTugasDosen.size()));
 
@@ -940,24 +996,31 @@ public class DosenFrame extends javax.swing.JFrame {
             loadJadwalBySelectedPeriode();
 
             // Tabel Matkul
-            DefaultTableModel mMatkul = (DefaultTableModel) tabelMatkul.getModel();
-            mMatkul.setRowCount(0);
-            for (MataKuliah mk : listMatkul) {
-                mMatkul.addRow(new Object[]{mk.getKodeMk(), mk.getNamaMk(), mk.getSks(), mk.getJenjang()});
-            }
+            filterTabelMatkul();
 
-            // Combo Kelas & Combo Matkul (untuk Penilaian)
+            // Combo Kelas, Presensi, Penilaian, & Tugas
             DefaultComboBoxModel<String> cKelas = new DefaultComboBoxModel<>();
             cKelas.addElement("Semua Kelas");
+            DefaultComboBoxModel<String> cPresensi = new DefaultComboBoxModel<>();
             DefaultComboBoxModel<String> cMatkulNilai = new DefaultComboBoxModel<>();
+            DefaultComboBoxModel<String> cTugasMatkul = new DefaultComboBoxModel<>();
             for (Jadwal j : listJadwalDosen) {
                 String label = j.getKodeMk() + " (" + j.getKelas() + ") - " + j.getNamaMk();
                 cKelas.addElement(label);
+                cPresensi.addElement(label);
                 cMatkulNilai.addElement(label);
+                cTugasMatkul.addElement(label);
             }
             cmbKelas.setModel(cKelas);
+            cmbPresensiMatkul.setModel(cPresensi);
             cmbPenilaianMatkul.setModel(cMatkulNilai);
+            cmbTugasMatkul.setModel(cTugasMatkul);
+
             loadMahasiswaBySelectedKelas();
+            loadPresensiBySelectedJadwal();
+            if (!listJadwalDosen.isEmpty()) {
+                loadPenilaianBySelectedJadwal();
+            }
 
             // Tabel Tugas
             refreshTabelTugas();
@@ -977,6 +1040,87 @@ public class DosenFrame extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, "Error loading dosen data", ex);
             JOptionPane.showMessageDialog(this, "Gagal memuat data dosen: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private void filterTabelMatkul() {
+        String kw = txtMatkul.getText().trim().toLowerCase();
+        DefaultTableModel mMatkul = (DefaultTableModel) tabelMatkul.getModel();
+        mMatkul.setRowCount(0);
+        for (MataKuliah mk : listMatkulDosen) {
+            if (kw.isEmpty()
+                    || (mk.getKodeMk() != null && mk.getKodeMk().toLowerCase().contains(kw))
+                    || (mk.getNamaMk() != null && mk.getNamaMk().toLowerCase().contains(kw))
+                    || (mk.getJenjang() != null && mk.getJenjang().toLowerCase().contains(kw))) {
+                mMatkul.addRow(new Object[]{mk.getKodeMk(), mk.getNamaMk(), mk.getSks(), mk.getJenjang()});
+            }
+        }
+    }
+
+    private void loadPresensiBySelectedJadwal() {
+        DefaultTableModel m = (DefaultTableModel) tabelPresensiMahasiswa.getModel();
+        m.setRowCount(0);
+        listPesertaPresensi = new ArrayList<>();
+        int idx = cmbPresensiMatkul.getSelectedIndex();
+        if (idx < 0 || idx >= listJadwalDosen.size()) {
+            btnBukaPresensi.setText("Buka Presensi");
+            return;
+        }
+        Jadwal j = listJadwalDosen.get(idx);
+        boolean terbuka = Session.isPresensiTerbuka(j.getIdJadwal());
+        btnBukaPresensi.setText(terbuka ? "Tutup Presensi" : "Buka Presensi");
+        try {
+            listPesertaPresensi = penilaianViewModel.getPesertaJadwal(j.getIdJadwal());
+            for (KstDetail kd : listPesertaPresensi) {
+                int jml = Session.getJumlahKehadiran(j.getIdJadwal(), kd.getNim());
+                m.addRow(new Object[]{
+                    kd.getNim(),
+                    kd.getNamaMahasiswa(),
+                    jml > 0 ? "Hadir (" + jml + ")" : "Belum Hadir"
+                });
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error loading presensi", ex);
+        }
+    }
+
+    private void handleBukaPresensi() {
+        int idx = cmbPresensiMatkul.getSelectedIndex();
+        if (idx < 0 || idx >= listJadwalDosen.size()) {
+            JOptionPane.showMessageDialog(this, "Tidak ada kelas mata kuliah yang dipilih.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Jadwal j = listJadwalDosen.get(idx);
+        boolean nextState = !Session.isPresensiTerbuka(j.getIdJadwal());
+        Session.setPresensiTerbuka(j.getIdJadwal(), nextState);
+        btnBukaPresensi.setText(nextState ? "Tutup Presensi" : "Buka Presensi");
+        if (nextState) {
+            JOptionPane.showMessageDialog(this,
+                    "Presensi dibuka untuk " + j.getNamaMk() + " (" + j.getKelas() + ").\nKlik baris mahasiswa pada tabel untuk mencatat kehadiran.",
+                    "Presensi Dibuka", JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Presensi ditutup untuk " + j.getNamaMk() + " (" + j.getKelas() + ").",
+                    "Presensi Ditutup", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
+    private void handleToggleKehadiranMahasiswa(int row) {
+        int idx = cmbPresensiMatkul.getSelectedIndex();
+        if (idx < 0 || idx >= listJadwalDosen.size()) {
+            return;
+        }
+        Jadwal j = listJadwalDosen.get(idx);
+        if (!Session.isPresensiTerbuka(j.getIdJadwal())) {
+            JOptionPane.showMessageDialog(this, "Klik \"Buka Presensi\" terlebih dahulu untuk mencatat kehadiran.", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        KstDetail kd = listPesertaPresensi.get(row);
+        if (Session.hasPresensiSesiIni(j.getIdJadwal(), kd.getNim())) {
+            JOptionPane.showMessageDialog(this, kd.getNamaMahasiswa() + " sudah tercatat hadir pada sesi presensi ini.", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        int jml = Session.catatPresensiMahasiswa(j.getIdJadwal(), kd.getNim());
+        tabelPresensiMahasiswa.setValueAt("Hadir (" + jml + ")", row, 2);
     }
 
     private void loadJadwalBySelectedPeriode() {
@@ -1075,6 +1219,10 @@ public class DosenFrame extends javax.swing.JFrame {
                 Double nilai = null;
                 if (val != null && !val.toString().trim().isEmpty()) {
                     nilai = Double.parseDouble(val.toString().trim());
+                    if (nilai < 0 || nilai > 100) {
+                        JOptionPane.showMessageDialog(this, "Nilai harus berada di antara 0 sampai 100.", "Validasi", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
                 }
                 penilaianViewModel.simpanNilaiAkhir(listPesertaPenilaian.get(i).getIdKstDetail(), nilai);
             }
@@ -1088,29 +1236,21 @@ public class DosenFrame extends javax.swing.JFrame {
     }
 
     private void handleTambahTugas() {
-        String mkInput = txtMatkul.getText().trim();
+        int idx = cmbTugasMatkul.getSelectedIndex();
         String judul = txtJudulTugas.getText().trim();
         String deskripsi = txtDeskripsiTugas.getText().trim();
         String batasStr = txtBatasWaktu.getText().trim();
 
-        if (mkInput.isEmpty() || judul.isEmpty() || batasStr.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Mata kuliah, Judul Tugas, dan Batas Waktu wajib diisi.", "Validasi", JOptionPane.WARNING_MESSAGE);
+        if (idx < 0 || idx >= listJadwalDosen.size()) {
+            JOptionPane.showMessageDialog(this, "Pilih mata kuliah terlebih dahulu.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (judul.isEmpty() || batasStr.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Judul Tugas dan Batas Waktu wajib diisi.", "Validasi", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        Jadwal matchedJadwal = null;
-        for (Jadwal j : listJadwalDosen) {
-            if (j.getKodeMk().equalsIgnoreCase(mkInput)
-                    || j.getNamaMk().equalsIgnoreCase(mkInput)
-                    || j.getNamaMk().toLowerCase().contains(mkInput.toLowerCase())) {
-                matchedJadwal = j;
-                break;
-            }
-        }
-        if (matchedJadwal == null) {
-            JOptionPane.showMessageDialog(this, "Jadwal mata kuliah tidak ditemukan pada daftar ajar Anda.", "Peringatan", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
+        Jadwal matchedJadwal = listJadwalDosen.get(idx);
 
         LocalDateTime batas;
         try {
@@ -1129,7 +1269,6 @@ public class DosenFrame extends javax.swing.JFrame {
         try {
             if (penilaianViewModel.tambahTugas(t)) {
                 JOptionPane.showMessageDialog(this, "Tugas berhasil ditambahkan!", "Sukses", JOptionPane.INFORMATION_MESSAGE);
-                txtMatkul.setText("");
                 txtJudulTugas.setText("");
                 txtDeskripsiTugas.setText("");
                 txtBatasWaktu.setText("");
@@ -1143,6 +1282,66 @@ public class DosenFrame extends javax.swing.JFrame {
         } catch (SQLException ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error adding tugas", ex);
             JOptionPane.showMessageDialog(this, "Gagal menambah tugas: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void handleNilaiPengumpulanTugas(Tugas tugas) {
+        try {
+            List<PengumpulanTugas> submissions = penilaianViewModel.getPengumpulanByTugas(tugas.getIdTugas());
+            if (submissions.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Belum ada mahasiswa yang mengumpulkan tugas \"" + tugas.getJudul() + "\".", "Pengumpulan Tugas", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            DefaultTableModel model = new DefaultTableModel(
+                    new Object[]{"NIM", "Nama", "Waktu Kumpul", "Jawaban", "Nilai"}, 0
+            ) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return column == 4;
+                }
+            };
+            for (PengumpulanTugas pt : submissions) {
+                model.addRow(new Object[]{
+                    pt.getNim(),
+                    pt.getNamaMahasiswa(),
+                    pt.getWaktuKumpul() != null ? pt.getWaktuKumpul().format(DT_FMT) : "-",
+                    pt.getJawaban(),
+                    pt.getNilaiTugas() != null ? pt.getNilaiTugas() : ""
+                });
+            }
+            JTable tbl = new JTable(model);
+            JScrollPane sp = new JScrollPane(tbl);
+            sp.setPreferredSize(new Dimension(620, 260));
+            JPanel panel = new JPanel(new BorderLayout(0, 8));
+            panel.add(new JLabel("Edit kolom Nilai (0-100) lalu klik OK untuk menyimpan:"), BorderLayout.NORTH);
+            panel.add(sp, BorderLayout.CENTER);
+
+            if (JOptionPane.showConfirmDialog(this, panel, "Penilaian Tugas: " + tugas.getJudul(), JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
+                if (tbl.isEditing()) {
+                    tbl.getCellEditor().stopCellEditing();
+                }
+                for (int i = 0; i < submissions.size(); i++) {
+                    Object val = tbl.getValueAt(i, 4);
+                    Double nilai = null;
+                    if (val != null && !val.toString().trim().isEmpty()) {
+                        nilai = Double.parseDouble(val.toString().trim());
+                        if (nilai < 0 || nilai > 100) {
+                            JOptionPane.showMessageDialog(this, "Nilai tugas harus antara 0 sampai 100.", "Validasi", JOptionPane.WARNING_MESSAGE);
+                            return;
+                        }
+                    }
+                    penilaianViewModel.simpanNilaiTugas(submissions.get(i).getIdPengumpulan(), nilai);
+                }
+                JOptionPane.showMessageDialog(this, "Nilai pengumpulan tugas berhasil disimpan.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+                if (!listJadwalDosen.isEmpty()) {
+                    loadPenilaianBySelectedJadwal();
+                }
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Format nilai harus berupa angka.", "Validasi", JOptionPane.WARNING_MESSAGE);
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error grading tugas", ex);
+            JOptionPane.showMessageDialog(this, "Gagal memuat/menyimpan nilai tugas: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 

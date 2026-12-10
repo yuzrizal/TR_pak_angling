@@ -7,6 +7,7 @@ package siasat.view;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import siasat.model.User;
+import siasat.util.Session;
 import siasat.viewmodel.LoginViewModel;
 
 /**
@@ -135,9 +136,24 @@ public class LoginFrame extends javax.swing.JFrame {
             String role = user.getRole() != null ? user.getRole().trim().toLowerCase() : "";
             switch (role) {
                 case "admin" -> new AdminFrame().setVisible(true);
-                case "dosen" -> new DosenFrame().setVisible(true);
-                case "mahasiswa" -> new MahasiswaFrame().setVisible(true);
+                case "dosen" -> {
+                    if (Session.getCurrentDosen() == null) {
+                        Session.clear();
+                        JOptionPane.showMessageDialog(this, "Data dosen untuk akun ini belum terdaftar.", "Login Gagal", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    new DosenFrame().setVisible(true);
+                }
+                case "mahasiswa" -> {
+                    if (Session.getCurrentMahasiswa() == null) {
+                        Session.clear();
+                        JOptionPane.showMessageDialog(this, "Data mahasiswa untuk akun ini belum terdaftar.", "Login Gagal", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    new MahasiswaFrame().setVisible(true);
+                }
                 default -> {
+                    Session.clear();
                     JOptionPane.showMessageDialog(this, "Role pengguna tidak dikenali: " + user.getRole(), "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }

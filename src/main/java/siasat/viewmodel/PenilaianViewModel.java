@@ -50,6 +50,14 @@ public class PenilaianViewModel {
         return tugasDao.findPengumpulanByNim(nim);
     }
 
+    public List<PengumpulanTugas> getPengumpulanByTugas(int idTugas) throws SQLException {
+        return tugasDao.findPengumpulanByTugas(idTugas);
+    }
+
+    public boolean simpanNilaiTugas(int idPengumpulan, Double nilaiTugas) throws SQLException {
+        return tugasDao.updateNilaiTugas(idPengumpulan, nilaiTugas);
+    }
+
     public String kumpulkanTugas(String nim, int idTugas, String jawaban) throws SQLException {
         Tugas tugas = tugasDao.findById(idTugas);
         if (tugas == null) {
