@@ -4,6 +4,25 @@
  */
 package siasat.view;
 
+import java.sql.SQLException;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import siasat.model.Jadwal;
+import siasat.model.KstDetail;
+import siasat.model.Mahasiswa;
+import siasat.model.PengumpulanTugas;
+import siasat.model.PeriodeKuliah;
+import siasat.model.Tugas;
+import siasat.util.Session;
+import siasat.viewmodel.JadwalViewModel;
+import siasat.viewmodel.KstViewModel;
+import siasat.viewmodel.PenilaianViewModel;
+
 /**
  *
  * @author pc
@@ -11,12 +30,23 @@ package siasat.view;
 public class MahasiswaFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MahasiswaFrame.class.getName());
+    private static final DateTimeFormatter DT_FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+    private final KstViewModel kstViewModel = new KstViewModel();
+    private final JadwalViewModel jadwalViewModel = new JadwalViewModel();
+    private final PenilaianViewModel penilaianViewModel = new PenilaianViewModel();
+
+    private List<Jadwal> listJadwalTersedia = new ArrayList<>();
+    private List<KstDetail> listKrsAktif = new ArrayList<>();
+    private List<Tugas> listTugas = new ArrayList<>();
+    private List<PengumpulanTugas> listPengumpulan = new ArrayList<>();
 
     /**
      * Creates new form MahasiswaFrame
      */
     public MahasiswaFrame() {
         initComponents();
+        initCustomLogic();
     }
 
     /**
@@ -535,20 +565,289 @@ public class MahasiswaFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtAngkatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAngkatanActionPerformed
-        // TODO add your handling code here:
+        // no-op
     }//GEN-LAST:event_txtAngkatanActionPerformed
 
     private void txtJawabanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtJawabanActionPerformed
-        // TODO add your handling code here:
+        BtnKumpulkanActionPerformed(evt);
     }//GEN-LAST:event_txtJawabanActionPerformed
 
     private void BtnKumpulkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKumpulkanActionPerformed
-        // TODO add your handling code here:
+        Mahasiswa mhs = Session.getCurrentMahasiswa();
+        if (mhs == null) {
+            JOptionPane.showMessageDialog(this, "Sesi mahasiswa tidak ditemukan.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        int row = TblPengumpulanTugas.getSelectedRow();
+        if (row < 0 || row >= listTugas.size()) {
+            JOptionPane.showMessageDialog(this, "Pilih tugas pada tabel terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        String jawaban = txtJawaban.getText().trim();
+        if (jawaban.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Jawaban tidak boleh kosong.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Tugas tugas = listTugas.get(row);
+        try {
+            String err = penilaianViewModel.kumpulkanTugas(mhs.getNim(), tugas.getIdTugas(), jawaban);
+            if (err != null) {
+                JOptionPane.showMessageDialog(this, err, "Gagal", JOptionPane.WARNING_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "Tugas berhasil dikumpulkan!", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+                BtnResetActionPerformed(evt);
+                loadTugasData(mhs.getNim());
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error submitting task", ex);
+            JOptionPane.showMessageDialog(this, "Gagal mengumpulkan tugas: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_BtnKumpulkanActionPerformed
 
     private void BtnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnResetActionPerformed
-        // TODO add your handling code here:
+        txtNamaTugas.setText("");
+        txtJawaban.setText("");
+        TblPengumpulanTugas.clearSelection();
     }//GEN-LAST:event_BtnResetActionPerformed
+
+    private void initCustomLogic() {
+        txtNIM.setEditable(false);
+        txtNama.setEditable(false);
+        txtAngkatan.setEditable(false);
+        txtGmail.setEditable(false);
+        txtSemester.setEditable(false);
+        txtIPK.setEditable(false);
+        txtSKS.setEditable(false);
+        txtNamaTugas.setEditable(false);
+
+        BtnTambahKrs.addActionListener(e -> handleTambahKrs());
+        BtnBatalkanIkut.addActionListener(e -> handleBatalkanKrs());
+        BtnnAbsensi.addActionListener(e -> handleAbsensi());
+        BtnLogout.addActionListener(e -> {
+            Session.clear();
+            new LoginFrame().setVisible(true);
+            dispose();
+        });
+
+        TblPengumpulanTugas.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                int row = TblPengumpulanTugas.getSelectedRow();
+                if (row >= 0 && row < listTugas.size()) {
+                    txtNamaTugas.setText(listTugas.get(row).getJudul());
+                }
+            }
+        });
+
+        loadMahasiswaData();
+    }
+
+    private void loadMahasiswaData() {
+        Mahasiswa mhs = Session.getCurrentMahasiswa();
+        if (mhs == null) {
+            return;
+        }
+        txtNIM.setText(mhs.getNim());
+        txtNama.setText(mhs.getNama());
+        txtAngkatan.setText(String.valueOf(mhs.getAngkatan()));
+        txtGmail.setText(mhs.getEmail() != null ? mhs.getEmail() : "");
+
+        try {
+            PeriodeKuliah active = jadwalViewModel.getActivePeriode();
+            if (active != null) {
+                txtSemester.setText(active.toString());
+            } else {
+                txtSemester.setText("-");
+            }
+            loadKrsDanJadwal(mhs.getNim());
+            loadTugasData(mhs.getNim());
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error loading mahasiswa data", ex);
+            JOptionPane.showMessageDialog(this, "Gagal memuat data: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void loadKrsDanJadwal(String nim) throws SQLException {
+        listJadwalTersedia = jadwalViewModel.getJadwalAktif();
+        listKrsAktif = kstViewModel.getKrsAktifMahasiswa(nim);
+        List<KstDetail> semuaNilai = kstViewModel.getAllKstDetailsByNim(nim);
+
+        txtSKS.setText(String.valueOf(kstViewModel.hitungTotalSks(listKrsAktif)));
+        txtIPK.setText(String.format("%.2f", kstViewModel.hitungIpk(semuaNilai)));
+
+        // TblJadwalHariIni: Waktu, Matakuliah
+        DefaultTableModel mHariIni = (DefaultTableModel) TblJadwalHariIni.getModel();
+        mHariIni.setRowCount(0);
+        String hariIni = getHariIndonesia(LocalDate.now().getDayOfWeek());
+        for (KstDetail kd : listKrsAktif) {
+            if (kd.getHari() != null && kd.getHari().equalsIgnoreCase(hariIni)) {
+                mHariIni.addRow(new Object[]{kd.getJamFormatted(), kd.getNamaMk() + " (" + kd.getKelas() + ")"});
+            }
+        }
+
+        // TblKRS: Kode, Matakuliah, Semester, Hari, Jam, Nama Dosen, SKS, Kuota
+        DefaultTableModel mTersedia = (DefaultTableModel) TblKRS.getModel();
+        mTersedia.setRowCount(0);
+        for (Jadwal j : listJadwalTersedia) {
+            mTersedia.addRow(new Object[]{
+                j.getKodeMk(),
+                j.getNamaMk() + " (" + j.getKelas() + ")",
+                j.getSemester(),
+                j.getHari(),
+                j.getJamFormatted(),
+                j.getNamaDosen(),
+                j.getSks(),
+                j.getTerisi() + "/" + j.getKapasitas()
+            });
+        }
+
+        // TblMatakuliah (KRS yang sudah diambil): Kode, Matakuliah, Semester, Hari, Jam, Nama Dosen, SKS, Kuota
+        DefaultTableModel mDiambil = (DefaultTableModel) TblMatakuliah.getModel();
+        mDiambil.setRowCount(0);
+        for (KstDetail kd : listKrsAktif) {
+            mDiambil.addRow(new Object[]{
+                kd.getKodeMk(),
+                kd.getNamaMk() + " (" + kd.getKelas() + ")",
+                kd.getSemester(),
+                kd.getHari(),
+                kd.getJamFormatted(),
+                kd.getNamaDosen(),
+                kd.getSks(),
+                kd.getTerisi() + "/" + kd.getKapasitas()
+            });
+        }
+
+        // TblJadwalKelas: No, Kode, Matakuliah, Kode Dosen, Nama Dosen, Hari, Jam, Ruang, Total Kehadiran
+        DefaultTableModel mKelas = (DefaultTableModel) TblJadwalKelas.getModel();
+        mKelas.setRowCount(0);
+        int no = 1;
+        for (KstDetail kd : listKrsAktif) {
+            mKelas.addRow(new Object[]{
+                no++,
+                kd.getKodeMk(),
+                kd.getNamaMk(),
+                kd.getNidn(),
+                kd.getNamaDosen(),
+                kd.getHari(),
+                kd.getJamFormatted(),
+                kd.getRuang(),
+                "0"
+            });
+        }
+    }
+
+    private void loadTugasData(String nim) throws SQLException {
+        listTugas = penilaianViewModel.getTugasByMahasiswa(nim);
+        DefaultTableModel mTugas = (DefaultTableModel) TblPengumpulanTugas.getModel();
+        mTugas.setRowCount(0);
+        for (Tugas t : listTugas) {
+            mTugas.addRow(new Object[]{
+                t.getJudul(),
+                t.getNamaMk(),
+                t.getDeskripsi(),
+                t.getBatasKumpul() != null ? t.getBatasKumpul().format(DT_FMT) : "-"
+            });
+        }
+
+        listPengumpulan = penilaianViewModel.getPengumpulanByNim(nim);
+        DefaultTableModel mKumpul = (DefaultTableModel) jTable3.getModel();
+        mKumpul.setRowCount(0);
+        int no = 1;
+        for (PengumpulanTugas pt : listPengumpulan) {
+            mKumpul.addRow(new Object[]{
+                no++,
+                pt.getJudulTugas(),
+                pt.getNamaMk(),
+                pt.getWaktuKumpul() != null ? pt.getWaktuKumpul().format(DT_FMT) : "-",
+                pt.getJawaban(),
+                pt.getNilaiTugas() != null ? pt.getNilaiTugas() : "Belum dinilai"
+            });
+        }
+    }
+
+    private void handleTambahKrs() {
+        Mahasiswa mhs = Session.getCurrentMahasiswa();
+        if (mhs == null) {
+            return;
+        }
+        int row = TblKRS.getSelectedRow();
+        if (row < 0 || row >= listJadwalTersedia.size()) {
+            JOptionPane.showMessageDialog(this, "Pilih jadwal pada tabel mata kuliah tersedia terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Jadwal jadwal = listJadwalTersedia.get(row);
+        try {
+            String err = kstViewModel.ambilJadwal(mhs.getNim(), jadwal.getIdJadwal());
+            if (err != null) {
+                JOptionPane.showMessageDialog(this, err, "Gagal", JOptionPane.WARNING_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "Berhasil menambahkan " + jadwal.getNamaMk() + " ke KRS.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+                loadKrsDanJadwal(mhs.getNim());
+                loadTugasData(mhs.getNim());
+            }
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error adding KRS", ex);
+            JOptionPane.showMessageDialog(this, "Gagal mengambil KRS: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void handleBatalkanKrs() {
+        Mahasiswa mhs = Session.getCurrentMahasiswa();
+        if (mhs == null) {
+            return;
+        }
+        int row = TblMatakuliah.getSelectedRow();
+        if (row < 0 || row >= listKrsAktif.size()) {
+            JOptionPane.showMessageDialog(this, "Pilih mata kuliah pada daftar KRS Anda untuk dibatalkan.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        KstDetail kd = listKrsAktif.get(row);
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Batalkan mata kuliah " + kd.getNamaMk() + "?",
+                "Konfirmasi", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            if (kstViewModel.batalkanJadwal(mhs.getNim(), kd.getIdJadwal())) {
+                JOptionPane.showMessageDialog(this, "Mata kuliah berhasil dibatalkan.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+                loadKrsDanJadwal(mhs.getNim());
+                loadTugasData(mhs.getNim());
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error canceling KRS", ex);
+            JOptionPane.showMessageDialog(this, "Gagal membatalkan KRS: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void handleAbsensi() {
+        int row = TblJadwalKelas.getSelectedRow();
+        if (row < 0 || row >= listKrsAktif.size()) {
+            JOptionPane.showMessageDialog(this, "Pilih jadwal kelas pada tabel terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int current = 0;
+        Object val = TblJadwalKelas.getValueAt(row, 8);
+        if (val != null) {
+            try {
+                current = Integer.parseInt(val.toString());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        TblJadwalKelas.setValueAt(String.valueOf(current + 1), row, 8);
+        JOptionPane.showMessageDialog(this, "Absensi berhasil dicatat untuk " + listKrsAktif.get(row).getNamaMk() + ".", "Absensi", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private String getHariIndonesia(DayOfWeek day) {
+        return switch (day) {
+            case MONDAY -> "Senin";
+            case TUESDAY -> "Selasa";
+            case WEDNESDAY -> "Rabu";
+            case THURSDAY -> "Kamis";
+            case FRIDAY -> "Jumat";
+            case SATURDAY -> "Sabtu";
+            case SUNDAY -> "Minggu";
+        };
+    }
 
     /**
      * @param args the command line arguments

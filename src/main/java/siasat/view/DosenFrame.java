@@ -4,6 +4,31 @@
  */
 package siasat.view;
 
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import siasat.dao.UserDao;
+import siasat.model.Dosen;
+import siasat.model.Jadwal;
+import siasat.model.KstDetail;
+import siasat.model.Mahasiswa;
+import siasat.model.MataKuliah;
+import siasat.model.PeriodeKuliah;
+import siasat.model.Tugas;
+import siasat.model.User;
+import siasat.util.PasswordHasher;
+import siasat.util.Session;
+import siasat.viewmodel.JadwalViewModel;
+import siasat.viewmodel.PenilaianViewModel;
+
 /**
  *
  * @author pc
@@ -11,12 +36,23 @@ package siasat.view;
 public class DosenFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DosenFrame.class.getName());
+    private static final DateTimeFormatter DT_FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+    private final JadwalViewModel jadwalViewModel = new JadwalViewModel();
+    private final PenilaianViewModel penilaianViewModel = new PenilaianViewModel();
+    private final UserDao userDao = new UserDao();
+
+    private List<PeriodeKuliah> listPeriode = new ArrayList<>();
+    private List<Jadwal> listJadwalDosen = new ArrayList<>();
+    private List<KstDetail> listPesertaPenilaian = new ArrayList<>();
+    private List<Tugas> listTugasDosen = new ArrayList<>();
 
     /**
      * Creates new form DosenFrame
      */
     public DosenFrame() {
         initComponents();
+        initCustomLogic();
     }
 
     /**
@@ -741,8 +777,351 @@ public class DosenFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
-        // TODO add your handling code here:
+        Session.clear();
+        new LoginFrame().setVisible(true);
+        dispose();
     }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void initCustomLogic() {
+        txtNIDN.setEditable(false);
+        txtNamaDosen.setEditable(false);
+        txtProdiDosen.setEditable(false);
+        txtEmailDosen.setEditable(false);
+        txtBatasWaktu.setToolTipText("Format: yyyy-MM-dd HH:mm (contoh: 2026-12-20 23:59)");
+        txtMatkul.setToolTipText("Masukkan Kode MK atau Nama MK yang Anda ampu");
+
+        cmbPeriode.addActionListener(e -> loadJadwalBySelectedPeriode());
+        cmbKelas.addActionListener(e -> loadMahasiswaBySelectedKelas());
+        btnLoadMahasiswa.addActionListener(e -> loadPenilaianBySelectedJadwal());
+        btnSaveData.addActionListener(e -> handleSaveNilai());
+        btnTambah.addActionListener(e -> handleTambahTugas());
+        btnSaveChange.addActionListener(e -> handleSaveAccount());
+
+        tabelTugas.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = tabelTugas.getSelectedRow();
+                int col = tabelTugas.getSelectedColumn();
+                if (row >= 0 && row < listTugasDosen.size() && col == 3) {
+                    handleHapusTugas(listTugasDosen.get(row));
+                }
+            }
+        });
+
+        loadDosenData();
+    }
+
+    private void loadDosenData() {
+        Dosen dosen = Session.getCurrentDosen();
+        User user = Session.getCurrentUser();
+        if (dosen == null) {
+            return;
+        }
+        txtNIDN.setText(dosen.getNidn());
+        txtNamaDosen.setText(dosen.getNama());
+        txtProdiDosen.setText(dosen.getNamaProdi() != null ? dosen.getNamaProdi() : "");
+        txtEmailDosen.setText(dosen.getEmail() != null ? dosen.getEmail() : "");
+        if (user != null) {
+            txtUsername.setText(user.getUsername());
+        }
+
+        try {
+            listPeriode = jadwalViewModel.getAllPeriode();
+            listJadwalDosen = jadwalViewModel.getJadwalByDosen(dosen.getNidn());
+            List<MataKuliah> listMatkul = jadwalViewModel.getMataKuliahByDosen(dosen.getNidn());
+            List<Mahasiswa> listMhs = penilaianViewModel.getMahasiswaByDosen(dosen.getNidn());
+            listTugasDosen = penilaianViewModel.getTugasByDosen(dosen.getNidn());
+
+            lblMatkul.setText(String.valueOf(listMatkul.size()));
+            lblMahasiswa.setText(String.valueOf(listMhs.size()));
+            lblTugas.setText(String.valueOf(listTugasDosen.size()));
+
+            // Dashboard jadwal
+            DefaultTableModel mDash = (DefaultTableModel) tabelDashboardJadwal.getModel();
+            mDash.setRowCount(0);
+            for (Jadwal j : listJadwalDosen) {
+                mDash.addRow(new Object[]{j.getNamaMk(), j.getKelas(), j.getHari() + " " + j.getJamFormatted(), j.getRuang()});
+            }
+
+            // Combo Periode
+            DefaultComboBoxModel<String> cPeriode = new DefaultComboBoxModel<>();
+            cPeriode.addElement("Semua Periode");
+            for (PeriodeKuliah p : listPeriode) {
+                cPeriode.addElement(p.toString());
+            }
+            cmbPeriode.setModel(cPeriode);
+            loadJadwalBySelectedPeriode();
+
+            // Tabel Matkul
+            DefaultTableModel mMatkul = (DefaultTableModel) tabelMatkul.getModel();
+            mMatkul.setRowCount(0);
+            for (MataKuliah mk : listMatkul) {
+                mMatkul.addRow(new Object[]{mk.getKodeMk(), mk.getNamaMk(), mk.getSks(), mk.getJenjang()});
+            }
+
+            // Combo Kelas & Combo Matkul (untuk Penilaian)
+            DefaultComboBoxModel<String> cKelas = new DefaultComboBoxModel<>();
+            cKelas.addElement("Semua Kelas");
+            DefaultComboBoxModel<String> cMatkulNilai = new DefaultComboBoxModel<>();
+            for (Jadwal j : listJadwalDosen) {
+                String label = j.getKodeMk() + " (" + j.getKelas() + ") - " + j.getNamaMk();
+                cKelas.addElement(label);
+                cMatkulNilai.addElement(label);
+            }
+            cmbKelas.setModel(cKelas);
+            cmbMatkul.setModel(cMatkulNilai);
+            loadMahasiswaBySelectedKelas();
+
+            // Tabel Tugas
+            refreshTabelTugas();
+
+            // Tabel Periode
+            DefaultTableModel mPer = (DefaultTableModel) tabelPeriode.getModel();
+            mPer.setRowCount(0);
+            for (Jadwal j : listJadwalDosen) {
+                mPer.addRow(new Object[]{
+                    j.getIdJadwal(),
+                    j.getNamaMk() + " (" + j.getKelas() + ")",
+                    j.getHari() + " " + j.getJamFormatted(),
+                    j.getPeriodeLabel()
+                });
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error loading dosen data", ex);
+            JOptionPane.showMessageDialog(this, "Gagal memuat data dosen: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void loadJadwalBySelectedPeriode() {
+        Dosen dosen = Session.getCurrentDosen();
+        if (dosen == null) {
+            return;
+        }
+        int idx = cmbPeriode.getSelectedIndex();
+        try {
+            List<Jadwal> data;
+            if (idx <= 0 || idx - 1 >= listPeriode.size()) {
+                data = jadwalViewModel.getJadwalByDosen(dosen.getNidn());
+            } else {
+                data = jadwalViewModel.getJadwalByDosenAndPeriode(dosen.getNidn(), listPeriode.get(idx - 1).getIdPeriode());
+            }
+            DefaultTableModel m = (DefaultTableModel) tabelJadwal.getModel();
+            m.setRowCount(0);
+            for (Jadwal j : data) {
+                m.addRow(new Object[]{
+                    j.getKodeMk(), j.getNamaMk(), j.getKelas(), j.getHari(),
+                    j.getJamFormatted(), j.getRuang(), j.getTerisi() + "/" + j.getKapasitas()
+                });
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error loading jadwal dosen", ex);
+        }
+    }
+
+    private void loadMahasiswaBySelectedKelas() {
+        Dosen dosen = Session.getCurrentDosen();
+        if (dosen == null) {
+            return;
+        }
+        int idx = cmbKelas.getSelectedIndex();
+        DefaultTableModel m = (DefaultTableModel) tabelMahasiwa.getModel();
+        m.setRowCount(0);
+        try {
+            if (idx <= 0 || idx - 1 >= listJadwalDosen.size()) {
+                for (Mahasiswa mhs : penilaianViewModel.getMahasiswaByDosen(dosen.getNidn())) {
+                    m.addRow(new Object[]{mhs.getNim(), mhs.getNama(), mhs.getNamaProdi(), mhs.getEmail()});
+                }
+            } else {
+                Jadwal j = listJadwalDosen.get(idx - 1);
+                for (KstDetail kd : penilaianViewModel.getPesertaJadwal(j.getIdJadwal())) {
+                    m.addRow(new Object[]{kd.getNim(), kd.getNamaMahasiswa(), kd.getNamaProdi(), kd.getEmailMahasiswa()});
+                }
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error loading mahasiswa", ex);
+        }
+    }
+
+    private void loadPenilaianBySelectedJadwal() {
+        int idx = cmbMatkul.getSelectedIndex();
+        if (idx < 0 || idx >= listJadwalDosen.size()) {
+            JOptionPane.showMessageDialog(this, "Tidak ada jadwal mata kuliah yang dipilih.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Jadwal j = listJadwalDosen.get(idx);
+        try {
+            listPesertaPenilaian = penilaianViewModel.getPesertaJadwal(j.getIdJadwal());
+            DefaultTableModel m = new DefaultTableModel(
+                    new Object[]{"NIM", "Nama", "Nilai Tugas", "Nilai Total"}, 0
+            ) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return column == 3;
+                }
+            };
+            for (KstDetail kd : listPesertaPenilaian) {
+                m.addRow(new Object[]{
+                    kd.getNim(),
+                    kd.getNamaMahasiswa(),
+                    kd.getRataNilaiTugas() != null ? String.format("%.2f", kd.getRataNilaiTugas()) : "-",
+                    kd.getNilaiAngka() != null ? kd.getNilaiAngka() : ""
+                });
+            }
+            tabelPenilaian.setModel(m);
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error loading penilaian", ex);
+            JOptionPane.showMessageDialog(this, "Gagal memuat data mahasiswa: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void handleSaveNilai() {
+        if (tabelPenilaian.isEditing()) {
+            tabelPenilaian.getCellEditor().stopCellEditing();
+        }
+        if (listPesertaPenilaian.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Muat mahasiswa terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            for (int i = 0; i < listPesertaPenilaian.size(); i++) {
+                Object val = tabelPenilaian.getValueAt(i, 3);
+                Double nilai = null;
+                if (val != null && !val.toString().trim().isEmpty()) {
+                    nilai = Double.parseDouble(val.toString().trim());
+                }
+                penilaianViewModel.simpanNilaiAkhir(listPesertaPenilaian.get(i).getIdKstDetail(), nilai);
+            }
+            JOptionPane.showMessageDialog(this, "Nilai berhasil disimpan!", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Format nilai harus berupa angka.", "Validasi", JOptionPane.WARNING_MESSAGE);
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error saving nilai", ex);
+            JOptionPane.showMessageDialog(this, "Gagal menyimpan nilai: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void handleTambahTugas() {
+        String mkInput = txtMatkul.getText().trim();
+        String judul = txtJudulTugas.getText().trim();
+        String deskripsi = txtDeskripsiTugas.getText().trim();
+        String batasStr = txtBatasWaktu.getText().trim();
+
+        if (mkInput.isEmpty() || judul.isEmpty() || batasStr.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Mata kuliah, Judul Tugas, dan Batas Waktu wajib diisi.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Jadwal matchedJadwal = null;
+        for (Jadwal j : listJadwalDosen) {
+            if (j.getKodeMk().equalsIgnoreCase(mkInput)
+                    || j.getNamaMk().equalsIgnoreCase(mkInput)
+                    || j.getNamaMk().toLowerCase().contains(mkInput.toLowerCase())) {
+                matchedJadwal = j;
+                break;
+            }
+        }
+        if (matchedJadwal == null) {
+            JOptionPane.showMessageDialog(this, "Jadwal mata kuliah tidak ditemukan pada daftar ajar Anda.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        LocalDateTime batas;
+        try {
+            batas = LocalDateTime.parse(batasStr, DT_FMT);
+        } catch (DateTimeParseException ex) {
+            JOptionPane.showMessageDialog(this, "Format batas waktu harus yyyy-MM-dd HH:mm (contoh: 2026-12-20 23:59).", "Validasi", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Tugas t = new Tugas();
+        t.setIdJadwal(matchedJadwal.getIdJadwal());
+        t.setJudul(judul);
+        t.setDeskripsi(deskripsi);
+        t.setBatasKumpul(batas);
+
+        try {
+            if (penilaianViewModel.tambahTugas(t)) {
+                JOptionPane.showMessageDialog(this, "Tugas berhasil ditambahkan!", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+                txtMatkul.setText("");
+                txtJudulTugas.setText("");
+                txtDeskripsiTugas.setText("");
+                txtBatasWaktu.setText("");
+                Dosen dosen = Session.getCurrentDosen();
+                if (dosen != null) {
+                    listTugasDosen = penilaianViewModel.getTugasByDosen(dosen.getNidn());
+                    lblTugas.setText(String.valueOf(listTugasDosen.size()));
+                    refreshTabelTugas();
+                }
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error adding tugas", ex);
+            JOptionPane.showMessageDialog(this, "Gagal menambah tugas: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void handleHapusTugas(Tugas tugas) {
+        int confirm = JOptionPane.showConfirmDialog(this, "Hapus tugas \"" + tugas.getJudul() + "\"?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            if (penilaianViewModel.hapusTugas(tugas.getIdTugas())) {
+                Dosen dosen = Session.getCurrentDosen();
+                if (dosen != null) {
+                    listTugasDosen = penilaianViewModel.getTugasByDosen(dosen.getNidn());
+                    lblTugas.setText(String.valueOf(listTugasDosen.size()));
+                    refreshTabelTugas();
+                }
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error deleting tugas", ex);
+            JOptionPane.showMessageDialog(this, "Gagal menghapus tugas: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void refreshTabelTugas() {
+        DefaultTableModel m = (DefaultTableModel) tabelTugas.getModel();
+        m.setRowCount(0);
+        for (Tugas t : listTugasDosen) {
+            m.addRow(new Object[]{
+                t.getJudul(),
+                t.getNamaMk() + " (" + t.getKelas() + ")",
+                t.getBatasKumpul() != null ? t.getBatasKumpul().format(DT_FMT) : "-",
+                "Hapus"
+            });
+        }
+    }
+
+    private void handleSaveAccount() {
+        User user = Session.getCurrentUser();
+        if (user == null) {
+            return;
+        }
+        String username = txtUsername.getText().trim();
+        String pass = new String(txtPassword.getPassword());
+        String confirm = new String(txtConfirmPassword.getPassword());
+        if (username.isEmpty() || pass.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Username dan Password baru wajib diisi.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (!pass.equals(confirm)) {
+            JOptionPane.showMessageDialog(this, "Konfirmasi password tidak cocok.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            String hashed = PasswordHasher.hash(pass);
+            if (userDao.updateCredentials(user.getIdUser(), username, hashed)) {
+                user.setUsername(username);
+                user.setPasswordHash(hashed);
+                txtPassword.setText("");
+                txtConfirmPassword.setText("");
+                JOptionPane.showMessageDialog(this, "Perubahan akun berhasil disimpan!", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error updating account", ex);
+            JOptionPane.showMessageDialog(this, "Gagal menyimpan akun: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
     /**
      * @param args the command line arguments

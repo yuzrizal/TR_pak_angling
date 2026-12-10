@@ -4,6 +4,11 @@
  */
 package siasat.view;
 
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import siasat.model.User;
+import siasat.viewmodel.LoginViewModel;
+
 /**
  *
  * @author pc
@@ -11,6 +16,7 @@ package siasat.view;
 public class LoginFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginFrame.class.getName());
+    private final LoginViewModel loginViewModel = new LoginViewModel();
 
     /**
      * Creates new form LoginFrame
@@ -106,19 +112,47 @@ public class LoginFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtNIMActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNIMActionPerformed
-        // TODO add your handling code here:
+        txtPassword.requestFocus();
     }//GEN-LAST:event_txtNIMActionPerformed
 
     private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
-        // TODO add your handling code here:
+        BtnLoginActionPerformed(evt);
     }//GEN-LAST:event_txtPasswordActionPerformed
 
     private void BtnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLoginActionPerformed
-        // TODO add your handling code here:
+        String loginId = txtNIM.getText().trim();
+        String password = txtPassword.getText();
+        if (loginId.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "NIM/Username dan Password wajib diisi.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            User user = loginViewModel.login(loginId, password);
+            if (user == null) {
+                JOptionPane.showMessageDialog(this, "NIM/Username atau Password salah.", "Login Gagal", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            String role = user.getRole() != null ? user.getRole().trim().toLowerCase() : "";
+            switch (role) {
+                case "admin" -> new AdminFrame().setVisible(true);
+                case "dosen" -> new DosenFrame().setVisible(true);
+                case "mahasiswa" -> new MahasiswaFrame().setVisible(true);
+                default -> {
+                    JOptionPane.showMessageDialog(this, "Role pengguna tidak dikenali: " + user.getRole(), "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+            this.dispose();
+        } catch (SQLException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Database error during login", ex);
+            JOptionPane.showMessageDialog(this, "Gagal terhubung ke database:\n" + ex.getMessage(), "Error Database", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_BtnLoginActionPerformed
 
     private void BtnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnResetActionPerformed
-        // TODO add your handling code here:
+        txtNIM.setText("");
+        txtPassword.setText("");
+        txtNIM.requestFocus();
     }//GEN-LAST:event_BtnResetActionPerformed
 
     /**
