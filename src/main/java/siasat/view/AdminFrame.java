@@ -32,139 +32,140 @@ public class AdminFrame extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jPanel16 = new javax.swing.JPanel();
+        pnlmhs = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        jPanel23 = new javax.swing.JPanel();
+        pnldsn = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jPanel24 = new javax.swing.JPanel();
+        pnlprogramstudi = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        jPanel25 = new javax.swing.JPanel();
+        pnlmatkul = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
-        jPanel26 = new javax.swing.JPanel();
+        pnljadwalaktif = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
-        jPanel27 = new javax.swing.JPanel();
+        pnlkstperiodeaktif = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
-        jPanel28 = new javax.swing.JPanel();
+        pnlratarata = new javax.swing.JPanel();
         jLabel16 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel17 = new javax.swing.JPanel();
         jPanel18 = new javax.swing.JPanel();
         jPanel19 = new javax.swing.JPanel();
         jPanel20 = new javax.swing.JPanel();
-        jPanel21 = new javax.swing.JPanel();
-        jPanel22 = new javax.swing.JPanel();
-        jPanel29 = new javax.swing.JPanel();
-        jPanel30 = new javax.swing.JPanel();
+        pnlmhsprodi = new javax.swing.JPanel();
+        pnlmhsperangkatan = new javax.swing.JPanel();
+        pnlmahasiswaaktif = new javax.swing.JPanel();
+        pnlketerisiakelas = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jPanel31 = new javax.swing.JPanel();
         jScrollPane12 = new javax.swing.JScrollPane();
-        TblJadwalKelas2 = new javax.swing.JTable();
+        tblfakultas = new javax.swing.JTable();
         jLabel24 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jButton12 = new javax.swing.JButton();
-        jButton13 = new javax.swing.JButton();
-        jButton14 = new javax.swing.JButton();
+        txtcarifakultas = new javax.swing.JTextField();
+        Btntambahfakultas = new javax.swing.JButton();
+        BtnUbahfakultas = new javax.swing.JButton();
+        BtnHapusfakultas = new javax.swing.JButton();
         jPanel7 = new javax.swing.JPanel();
         jPanel32 = new javax.swing.JPanel();
         jScrollPane13 = new javax.swing.JScrollPane();
-        TblJadwalKelas3 = new javax.swing.JTable();
+        Tblprgramstudi = new javax.swing.JTable();
         jLabel25 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jButton15 = new javax.swing.JButton();
-        jButton16 = new javax.swing.JButton();
-        jButton17 = new javax.swing.JButton();
+        txtCariProgramstudi = new javax.swing.JTextField();
+        BtnTambahPrgramstudi = new javax.swing.JButton();
+        BtnUbahPrgramstudi = new javax.swing.JButton();
+        BtnHapusPrgramstudi = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
         jPanel15 = new javax.swing.JPanel();
         jPanel33 = new javax.swing.JPanel();
         jScrollPane14 = new javax.swing.JScrollPane();
-        TblJadwalKelas4 = new javax.swing.JTable();
+        TblMataKuliah = new javax.swing.JTable();
         jLabel26 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jButton18 = new javax.swing.JButton();
-        jButton19 = new javax.swing.JButton();
-        jButton20 = new javax.swing.JButton();
+        txtCariMatakuliah = new javax.swing.JTextField();
+        BtnTambahMatakuliah = new javax.swing.JButton();
+        txtUbahMatakuliah = new javax.swing.JButton();
+        txtHapusMatakuliah = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jPanel34 = new javax.swing.JPanel();
         jScrollPane15 = new javax.swing.JScrollPane();
-        TblJadwalKelas5 = new javax.swing.JTable();
+        TblDosen = new javax.swing.JTable();
         jLabel27 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
-        jButton21 = new javax.swing.JButton();
-        jButton22 = new javax.swing.JButton();
-        jButton23 = new javax.swing.JButton();
+        txtCariDosen = new javax.swing.JTextField();
+        BtnTambahDosen = new javax.swing.JButton();
+        BtnUbahDosen = new javax.swing.JButton();
+        BtnHapusDosen = new javax.swing.JButton();
         jPanel6 = new javax.swing.JPanel();
         jPanel35 = new javax.swing.JPanel();
         jScrollPane16 = new javax.swing.JScrollPane();
-        TblJadwalKelas6 = new javax.swing.JTable();
+        TblMhs = new javax.swing.JTable();
         jLabel28 = new javax.swing.JLabel();
-        jTextField6 = new javax.swing.JTextField();
-        jButton24 = new javax.swing.JButton();
-        jButton25 = new javax.swing.JButton();
-        jButton26 = new javax.swing.JButton();
+        txtCariMhs = new javax.swing.JTextField();
+        BtnTambahMhs = new javax.swing.JButton();
+        BtnUbahMhs = new javax.swing.JButton();
+        BtnHapusMhs = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jPanel36 = new javax.swing.JPanel();
         jScrollPane17 = new javax.swing.JScrollPane();
-        TblJadwalKelas7 = new javax.swing.JTable();
+        TblPeriodeKuliah = new javax.swing.JTable();
         jLabel29 = new javax.swing.JLabel();
-        jTextField7 = new javax.swing.JTextField();
-        jButton27 = new javax.swing.JButton();
-        jButton28 = new javax.swing.JButton();
-        jButton29 = new javax.swing.JButton();
+        txtCariPeriodeKuliah = new javax.swing.JTextField();
+        BtnTambahPeriodeKuliah = new javax.swing.JButton();
+        BtnUbahPeriodeKuliah = new javax.swing.JButton();
+        BtnHapusPeriodeKuliah = new javax.swing.JButton();
         jPanel8 = new javax.swing.JPanel();
         jScrollPane9 = new javax.swing.JScrollPane();
-        TblJadwalKelas1 = new javax.swing.JTable();
+        TblJadwal = new javax.swing.JTable();
         jLabel17 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jButton9 = new javax.swing.JButton();
-        jButton10 = new javax.swing.JButton();
-        jButton11 = new javax.swing.JButton();
+        txtCariJadwal = new javax.swing.JTextField();
+        BtnTambahJadwal = new javax.swing.JButton();
+        BtnUbahJadwal = new javax.swing.JButton();
+        BtnHapusJadwal = new javax.swing.JButton();
         jPanel9 = new javax.swing.JPanel();
         jPanel37 = new javax.swing.JPanel();
         jScrollPane18 = new javax.swing.JScrollPane();
-        TblJadwalKelas8 = new javax.swing.JTable();
+        TblKst = new javax.swing.JTable();
         jLabel30 = new javax.swing.JLabel();
-        jTextField8 = new javax.swing.JTextField();
-        jButton30 = new javax.swing.JButton();
-        jButton31 = new javax.swing.JButton();
-        jButton32 = new javax.swing.JButton();
+        txtCariKst = new javax.swing.JTextField();
+        BtnTambahKst = new javax.swing.JButton();
+        BtnUbahKst = new javax.swing.JButton();
+        BtnHapusKst = new javax.swing.JButton();
         jPanel10 = new javax.swing.JPanel();
         jPanel38 = new javax.swing.JPanel();
         jScrollPane19 = new javax.swing.JScrollPane();
-        TblJadwalKelas9 = new javax.swing.JTable();
+        TblKstDetail = new javax.swing.JTable();
         jLabel31 = new javax.swing.JLabel();
-        jTextField9 = new javax.swing.JTextField();
-        jButton33 = new javax.swing.JButton();
-        jButton34 = new javax.swing.JButton();
-        jButton35 = new javax.swing.JButton();
+        txtCariKstDetail = new javax.swing.JTextField();
+        BtnTambahKstdetail = new javax.swing.JButton();
+        BtnUbahKstDetail = new javax.swing.JButton();
+        BtnHapusKstDetail = new javax.swing.JButton();
         jPanel11 = new javax.swing.JPanel();
         jPanel39 = new javax.swing.JPanel();
         jScrollPane20 = new javax.swing.JScrollPane();
         TblJadwalKelas10 = new javax.swing.JTable();
         jLabel32 = new javax.swing.JLabel();
-        jTextField10 = new javax.swing.JTextField();
-        jButton36 = new javax.swing.JButton();
-        jButton37 = new javax.swing.JButton();
-        jButton38 = new javax.swing.JButton();
+        txtCariTugas = new javax.swing.JTextField();
+        BtnTambahTugas = new javax.swing.JButton();
+        BtnUbahTugas = new javax.swing.JButton();
+        BtnHapusTugas = new javax.swing.JButton();
         jPanel12 = new javax.swing.JPanel();
         jPanel14 = new javax.swing.JPanel();
         jPanel40 = new javax.swing.JPanel();
         jScrollPane21 = new javax.swing.JScrollPane();
-        TblJadwalKelas11 = new javax.swing.JTable();
+        TblPengumpulanTugas = new javax.swing.JTable();
         jLabel33 = new javax.swing.JLabel();
-        jTextField11 = new javax.swing.JTextField();
-        jButton39 = new javax.swing.JButton();
-        jButton40 = new javax.swing.JButton();
-        jButton41 = new javax.swing.JButton();
+        txtCariPengumpulanTugas = new javax.swing.JTextField();
+        BtnTambahPengumpulanTugas = new javax.swing.JButton();
+        BtnUbahPengumpulanTugas = new javax.swing.JButton();
+        BtnHapusPengumpulanTugas = new javax.swing.JButton();
         jPanel13 = new javax.swing.JPanel();
         jPanel41 = new javax.swing.JPanel();
         jScrollPane22 = new javax.swing.JScrollPane();
-        TblJadwalKelas12 = new javax.swing.JTable();
+        TblPengguna = new javax.swing.JTable();
         jLabel34 = new javax.swing.JLabel();
-        jTextField12 = new javax.swing.JTextField();
-        jButton42 = new javax.swing.JButton();
-        jButton43 = new javax.swing.JButton();
-        jButton44 = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        txtCariPengguna = new javax.swing.JTextField();
+        BtnTambahPengguna = new javax.swing.JButton();
+        BtnUbahPengguna = new javax.swing.JButton();
+        BtnHapusPengguna = new javax.swing.JButton();
+        CmbRole = new javax.swing.JComboBox<>();
+        BtnLogoutAdmin = new javax.swing.JButton();
         jLabel23 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -178,154 +179,154 @@ public class AdminFrame extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setText("Periode 2026/2027 Ganjil");
 
-        jPanel16.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlmhs.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel4.setText("Mahasiswa");
 
-        javax.swing.GroupLayout jPanel16Layout = new javax.swing.GroupLayout(jPanel16);
-        jPanel16.setLayout(jPanel16Layout);
-        jPanel16Layout.setHorizontalGroup(
-            jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel16Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlmhsLayout = new javax.swing.GroupLayout(pnlmhs);
+        pnlmhs.setLayout(pnlmhsLayout);
+        pnlmhsLayout.setHorizontalGroup(
+            pnlmhsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlmhsLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(12, Short.MAX_VALUE))
         );
-        jPanel16Layout.setVerticalGroup(
-            jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel16Layout.createSequentialGroup()
+        pnlmhsLayout.setVerticalGroup(
+            pnlmhsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlmhsLayout.createSequentialGroup()
                 .addGap(56, 56, 56)
                 .addComponent(jLabel4)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel23.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnldsn.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel6.setText("Dosen");
 
-        javax.swing.GroupLayout jPanel23Layout = new javax.swing.GroupLayout(jPanel23);
-        jPanel23.setLayout(jPanel23Layout);
-        jPanel23Layout.setHorizontalGroup(
-            jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel23Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnldsnLayout = new javax.swing.GroupLayout(pnldsn);
+        pnldsn.setLayout(pnldsnLayout);
+        pnldsnLayout.setHorizontalGroup(
+            pnldsnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnldsnLayout.createSequentialGroup()
                 .addContainerGap(18, Short.MAX_VALUE)
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
-        jPanel23Layout.setVerticalGroup(
-            jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel23Layout.createSequentialGroup()
+        pnldsnLayout.setVerticalGroup(
+            pnldsnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnldsnLayout.createSequentialGroup()
                 .addGap(56, 56, 56)
                 .addComponent(jLabel6)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel24.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlprogramstudi.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel8.setText("Program Studi");
 
-        javax.swing.GroupLayout jPanel24Layout = new javax.swing.GroupLayout(jPanel24);
-        jPanel24.setLayout(jPanel24Layout);
-        jPanel24Layout.setHorizontalGroup(
-            jPanel24Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel24Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlprogramstudiLayout = new javax.swing.GroupLayout(pnlprogramstudi);
+        pnlprogramstudi.setLayout(pnlprogramstudiLayout);
+        pnlprogramstudiLayout.setHorizontalGroup(
+            pnlprogramstudiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlprogramstudiLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(12, Short.MAX_VALUE))
         );
-        jPanel24Layout.setVerticalGroup(
-            jPanel24Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel24Layout.createSequentialGroup()
+        pnlprogramstudiLayout.setVerticalGroup(
+            pnlprogramstudiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlprogramstudiLayout.createSequentialGroup()
                 .addGap(56, 56, 56)
                 .addComponent(jLabel8)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel25.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlmatkul.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel9.setText("Mata Kuliah");
 
-        javax.swing.GroupLayout jPanel25Layout = new javax.swing.GroupLayout(jPanel25);
-        jPanel25.setLayout(jPanel25Layout);
-        jPanel25Layout.setHorizontalGroup(
-            jPanel25Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel25Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlmatkulLayout = new javax.swing.GroupLayout(pnlmatkul);
+        pnlmatkul.setLayout(pnlmatkulLayout);
+        pnlmatkulLayout.setHorizontalGroup(
+            pnlmatkulLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlmatkulLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(12, Short.MAX_VALUE))
         );
-        jPanel25Layout.setVerticalGroup(
-            jPanel25Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel25Layout.createSequentialGroup()
+        pnlmatkulLayout.setVerticalGroup(
+            pnlmatkulLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlmatkulLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel9)
                 .addContainerGap())
         );
 
-        jPanel26.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnljadwalaktif.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel10.setText("Jadwal Aktif");
 
-        javax.swing.GroupLayout jPanel26Layout = new javax.swing.GroupLayout(jPanel26);
-        jPanel26.setLayout(jPanel26Layout);
-        jPanel26Layout.setHorizontalGroup(
-            jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel26Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnljadwalaktifLayout = new javax.swing.GroupLayout(pnljadwalaktif);
+        pnljadwalaktif.setLayout(pnljadwalaktifLayout);
+        pnljadwalaktifLayout.setHorizontalGroup(
+            pnljadwalaktifLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnljadwalaktifLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(12, Short.MAX_VALUE))
         );
-        jPanel26Layout.setVerticalGroup(
-            jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel26Layout.createSequentialGroup()
+        pnljadwalaktifLayout.setVerticalGroup(
+            pnljadwalaktifLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnljadwalaktifLayout.createSequentialGroup()
                 .addGap(56, 56, 56)
                 .addComponent(jLabel10)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel27.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlkstperiodeaktif.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel11.setText("KST Periode Aktif");
 
-        javax.swing.GroupLayout jPanel27Layout = new javax.swing.GroupLayout(jPanel27);
-        jPanel27.setLayout(jPanel27Layout);
-        jPanel27Layout.setHorizontalGroup(
-            jPanel27Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel27Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlkstperiodeaktifLayout = new javax.swing.GroupLayout(pnlkstperiodeaktif);
+        pnlkstperiodeaktif.setLayout(pnlkstperiodeaktifLayout);
+        pnlkstperiodeaktifLayout.setHorizontalGroup(
+            pnlkstperiodeaktifLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlkstperiodeaktifLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel11)
                 .addContainerGap(7, Short.MAX_VALUE))
         );
-        jPanel27Layout.setVerticalGroup(
-            jPanel27Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel27Layout.createSequentialGroup()
+        pnlkstperiodeaktifLayout.setVerticalGroup(
+            pnlkstperiodeaktifLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlkstperiodeaktifLayout.createSequentialGroup()
                 .addGap(56, 56, 56)
                 .addComponent(jLabel11)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel28.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlratarata.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
         jLabel16.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel16.setText("Rata rata Nilai");
 
-        javax.swing.GroupLayout jPanel28Layout = new javax.swing.GroupLayout(jPanel28);
-        jPanel28.setLayout(jPanel28Layout);
-        jPanel28Layout.setHorizontalGroup(
-            jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel28Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlratarataLayout = new javax.swing.GroupLayout(pnlratarata);
+        pnlratarata.setLayout(pnlratarataLayout);
+        pnlratarataLayout.setHorizontalGroup(
+            pnlratarataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlratarataLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel16)
                 .addContainerGap(17, Short.MAX_VALUE))
         );
-        jPanel28Layout.setVerticalGroup(
-            jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel28Layout.createSequentialGroup()
+        pnlratarataLayout.setVerticalGroup(
+            pnlratarataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlratarataLayout.createSequentialGroup()
                 .addGap(56, 56, 56)
                 .addComponent(jLabel16)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -333,55 +334,55 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jScrollPane1.setBorder(null);
 
-        jPanel21.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlmhsprodi.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
-        javax.swing.GroupLayout jPanel21Layout = new javax.swing.GroupLayout(jPanel21);
-        jPanel21.setLayout(jPanel21Layout);
-        jPanel21Layout.setHorizontalGroup(
-            jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout pnlmhsprodiLayout = new javax.swing.GroupLayout(pnlmhsprodi);
+        pnlmhsprodi.setLayout(pnlmhsprodiLayout);
+        pnlmhsprodiLayout.setHorizontalGroup(
+            pnlmhsprodiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 0, Short.MAX_VALUE)
         );
-        jPanel21Layout.setVerticalGroup(
-            jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        pnlmhsprodiLayout.setVerticalGroup(
+            pnlmhsprodiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
-        jPanel22.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlmhsperangkatan.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
-        javax.swing.GroupLayout jPanel22Layout = new javax.swing.GroupLayout(jPanel22);
-        jPanel22.setLayout(jPanel22Layout);
-        jPanel22Layout.setHorizontalGroup(
-            jPanel22Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout pnlmhsperangkatanLayout = new javax.swing.GroupLayout(pnlmhsperangkatan);
+        pnlmhsperangkatan.setLayout(pnlmhsperangkatanLayout);
+        pnlmhsperangkatanLayout.setHorizontalGroup(
+            pnlmhsperangkatanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 468, Short.MAX_VALUE)
         );
-        jPanel22Layout.setVerticalGroup(
-            jPanel22Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        pnlmhsperangkatanLayout.setVerticalGroup(
+            pnlmhsperangkatanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 199, Short.MAX_VALUE)
         );
 
-        jPanel29.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlmahasiswaaktif.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
-        javax.swing.GroupLayout jPanel29Layout = new javax.swing.GroupLayout(jPanel29);
-        jPanel29.setLayout(jPanel29Layout);
-        jPanel29Layout.setHorizontalGroup(
-            jPanel29Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout pnlmahasiswaaktifLayout = new javax.swing.GroupLayout(pnlmahasiswaaktif);
+        pnlmahasiswaaktif.setLayout(pnlmahasiswaaktifLayout);
+        pnlmahasiswaaktifLayout.setHorizontalGroup(
+            pnlmahasiswaaktifLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 470, Short.MAX_VALUE)
         );
-        jPanel29Layout.setVerticalGroup(
-            jPanel29Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        pnlmahasiswaaktifLayout.setVerticalGroup(
+            pnlmahasiswaaktifLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 200, Short.MAX_VALUE)
         );
 
-        jPanel30.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlketerisiakelas.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
-        javax.swing.GroupLayout jPanel30Layout = new javax.swing.GroupLayout(jPanel30);
-        jPanel30.setLayout(jPanel30Layout);
-        jPanel30Layout.setHorizontalGroup(
-            jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout pnlketerisiakelasLayout = new javax.swing.GroupLayout(pnlketerisiakelas);
+        pnlketerisiakelas.setLayout(pnlketerisiakelasLayout);
+        pnlketerisiakelasLayout.setHorizontalGroup(
+            pnlketerisiakelasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 0, Short.MAX_VALUE)
         );
-        jPanel30Layout.setVerticalGroup(
-            jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        pnlketerisiakelasLayout.setVerticalGroup(
+            pnlketerisiakelasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
@@ -391,24 +392,24 @@ public class AdminFrame extends javax.swing.JFrame {
             jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel20Layout.createSequentialGroup()
                 .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jPanel29, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel21, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pnlmahasiswaaktif, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlmhsprodi, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel22, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel30, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pnlmhsperangkatan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlketerisiakelas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(12, 12, 12))
         );
         jPanel20Layout.setVerticalGroup(
             jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel20Layout.createSequentialGroup()
                 .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel22, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel21, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pnlmhsperangkatan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlmhsprodi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel29, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel30, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pnlmahasiswaaktif, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlketerisiakelas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -472,19 +473,19 @@ public class AdminFrame extends javax.swing.JFrame {
                             .addComponent(jLabel22))
                         .addContainerGap())
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jPanel16, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlmhs, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel23, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnldsn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel24, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlprogramstudi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlmatkul, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel26, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnljadwalaktif, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel27, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlkstperiodeaktif, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlratarata, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 22, Short.MAX_VALUE))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
         );
@@ -492,19 +493,19 @@ public class AdminFrame extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlratarata, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel22)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel27, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel25, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel24, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel23, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel16, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                            .addComponent(pnlkstperiodeaktif, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(pnljadwalaktif, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(pnlmatkul, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(pnlprogramstudi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(pnldsn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(pnlmhs, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 433, Short.MAX_VALUE)
                 .addContainerGap())
@@ -512,7 +513,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Dashboard", jPanel2);
 
-        TblJadwalKelas2.setModel(new javax.swing.table.DefaultTableModel(
+        tblfakultas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null},
                 {null, null},
@@ -569,18 +570,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "No", "Nama Fakultas"
             }
         ));
-        jScrollPane12.setViewportView(TblJadwalKelas2);
+        jScrollPane12.setViewportView(tblfakultas);
 
         jLabel24.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel24.setText("Jadwal");
 
-        jTextField2.setText("Cari...");
+        txtcarifakultas.setText("Cari...");
 
-        jButton12.setText("+ Tambah");
+        Btntambahfakultas.setText("+ Tambah");
 
-        jButton13.setText("Ubah");
+        BtnUbahfakultas.setText("Ubah");
 
-        jButton14.setText("Hapus");
+        BtnHapusfakultas.setText("Hapus");
 
         javax.swing.GroupLayout jPanel31Layout = new javax.swing.GroupLayout(jPanel31);
         jPanel31.setLayout(jPanel31Layout);
@@ -594,14 +595,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel31Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel24)
                             .addGroup(jPanel31Layout.createSequentialGroup()
-                                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtcarifakultas, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton12)))
+                                .addComponent(Btntambahfakultas)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel31Layout.createSequentialGroup()
-                        .addComponent(jButton13)
+                        .addComponent(BtnUbahfakultas)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton14)))
+                        .addComponent(BtnHapusfakultas)))
                 .addContainerGap())
         );
         jPanel31Layout.setVerticalGroup(
@@ -611,14 +612,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel24)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel31Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton12))
+                    .addComponent(txtcarifakultas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Btntambahfakultas))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane12, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel31Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton13)
-                    .addComponent(jButton14))
+                    .addComponent(BtnUbahfakultas)
+                    .addComponent(BtnHapusfakultas))
                 .addContainerGap())
         );
 
@@ -639,7 +640,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Fakultas", jPanel4);
 
-        TblJadwalKelas3.setModel(new javax.swing.table.DefaultTableModel(
+        Tblprgramstudi.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -696,18 +697,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "No", "Fakultas", "Nama Prodi", "Jenjang"
             }
         ));
-        jScrollPane13.setViewportView(TblJadwalKelas3);
+        jScrollPane13.setViewportView(Tblprgramstudi);
 
         jLabel25.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel25.setText("Jadwal");
 
-        jTextField3.setText("Cari...");
+        txtCariProgramstudi.setText("Cari...");
 
-        jButton15.setText("+ Tambah");
+        BtnTambahPrgramstudi.setText("+ Tambah");
 
-        jButton16.setText("Ubah");
+        BtnUbahPrgramstudi.setText("Ubah");
 
-        jButton17.setText("Hapus");
+        BtnHapusPrgramstudi.setText("Hapus");
 
         javax.swing.GroupLayout jPanel32Layout = new javax.swing.GroupLayout(jPanel32);
         jPanel32.setLayout(jPanel32Layout);
@@ -721,14 +722,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel25)
                             .addGroup(jPanel32Layout.createSequentialGroup()
-                                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariProgramstudi, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton15)))
+                                .addComponent(BtnTambahPrgramstudi)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel32Layout.createSequentialGroup()
-                        .addComponent(jButton16)
+                        .addComponent(BtnUbahPrgramstudi)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton17)))
+                        .addComponent(BtnHapusPrgramstudi)))
                 .addContainerGap())
         );
         jPanel32Layout.setVerticalGroup(
@@ -738,14 +739,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel25)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton15))
+                    .addComponent(txtCariProgramstudi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahPrgramstudi))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane13, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton16)
-                    .addComponent(jButton17))
+                    .addComponent(BtnUbahPrgramstudi)
+                    .addComponent(BtnHapusPrgramstudi))
                 .addContainerGap())
         );
 
@@ -768,7 +769,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jPanel5.setPreferredSize(new java.awt.Dimension(180, 180));
 
-        TblJadwalKelas4.setModel(new javax.swing.table.DefaultTableModel(
+        TblMataKuliah.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -825,18 +826,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "Kode", "Prodi", "Matakuliah", "SKS", "Semester"
             }
         ));
-        jScrollPane14.setViewportView(TblJadwalKelas4);
+        jScrollPane14.setViewportView(TblMataKuliah);
 
         jLabel26.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel26.setText("Jadwal");
 
-        jTextField4.setText("Cari...");
+        txtCariMatakuliah.setText("Cari...");
 
-        jButton18.setText("+ Tambah");
+        BtnTambahMatakuliah.setText("+ Tambah");
 
-        jButton19.setText("Ubah");
+        txtUbahMatakuliah.setText("Ubah");
 
-        jButton20.setText("Hapus");
+        txtHapusMatakuliah.setText("Hapus");
 
         javax.swing.GroupLayout jPanel33Layout = new javax.swing.GroupLayout(jPanel33);
         jPanel33.setLayout(jPanel33Layout);
@@ -850,14 +851,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel33Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel26)
                             .addGroup(jPanel33Layout.createSequentialGroup()
-                                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariMatakuliah, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton18)))
+                                .addComponent(BtnTambahMatakuliah)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel33Layout.createSequentialGroup()
-                        .addComponent(jButton19)
+                        .addComponent(txtUbahMatakuliah)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton20)))
+                        .addComponent(txtHapusMatakuliah)))
                 .addContainerGap())
         );
         jPanel33Layout.setVerticalGroup(
@@ -867,14 +868,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel26)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel33Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton18))
+                    .addComponent(txtCariMatakuliah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahMatakuliah))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane14, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel33Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton19)
-                    .addComponent(jButton20))
+                    .addComponent(txtUbahMatakuliah)
+                    .addComponent(txtHapusMatakuliah))
                 .addContainerGap())
         );
 
@@ -916,7 +917,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Mata Kuliah", jPanel5);
 
-        TblJadwalKelas5.setModel(new javax.swing.table.DefaultTableModel(
+        TblDosen.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -973,18 +974,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "Nidn", "Prodi", "Nama", "Email"
             }
         ));
-        jScrollPane15.setViewportView(TblJadwalKelas5);
+        jScrollPane15.setViewportView(TblDosen);
 
         jLabel27.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel27.setText("Jadwal");
 
-        jTextField5.setText("Cari...");
+        txtCariDosen.setText("Cari...");
 
-        jButton21.setText("+ Tambah");
+        BtnTambahDosen.setText("+ Tambah");
 
-        jButton22.setText("Ubah");
+        BtnUbahDosen.setText("Ubah");
 
-        jButton23.setText("Hapus");
+        BtnHapusDosen.setText("Hapus");
 
         javax.swing.GroupLayout jPanel34Layout = new javax.swing.GroupLayout(jPanel34);
         jPanel34.setLayout(jPanel34Layout);
@@ -998,14 +999,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel27)
                             .addGroup(jPanel34Layout.createSequentialGroup()
-                                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton21)))
+                                .addComponent(BtnTambahDosen)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel34Layout.createSequentialGroup()
-                        .addComponent(jButton22)
+                        .addComponent(BtnUbahDosen)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton23)))
+                        .addComponent(BtnHapusDosen)))
                 .addContainerGap())
         );
         jPanel34Layout.setVerticalGroup(
@@ -1015,14 +1016,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel27)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton21))
+                    .addComponent(txtCariDosen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahDosen))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane15, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton22)
-                    .addComponent(jButton23))
+                    .addComponent(BtnUbahDosen)
+                    .addComponent(BtnHapusDosen))
                 .addContainerGap())
         );
 
@@ -1043,7 +1044,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Dosen", jPanel1);
 
-        TblJadwalKelas6.setModel(new javax.swing.table.DefaultTableModel(
+        TblMhs.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -1100,18 +1101,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "Nim", "Prodi", "Nama", "Angkatan", "Email"
             }
         ));
-        jScrollPane16.setViewportView(TblJadwalKelas6);
+        jScrollPane16.setViewportView(TblMhs);
 
         jLabel28.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel28.setText("Jadwal");
 
-        jTextField6.setText("Cari...");
+        txtCariMhs.setText("Cari...");
 
-        jButton24.setText("+ Tambah");
+        BtnTambahMhs.setText("+ Tambah");
 
-        jButton25.setText("Ubah");
+        BtnUbahMhs.setText("Ubah");
 
-        jButton26.setText("Hapus");
+        BtnHapusMhs.setText("Hapus");
 
         javax.swing.GroupLayout jPanel35Layout = new javax.swing.GroupLayout(jPanel35);
         jPanel35.setLayout(jPanel35Layout);
@@ -1125,14 +1126,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel35Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel28)
                             .addGroup(jPanel35Layout.createSequentialGroup()
-                                .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariMhs, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton24)))
+                                .addComponent(BtnTambahMhs)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel35Layout.createSequentialGroup()
-                        .addComponent(jButton25)
+                        .addComponent(BtnUbahMhs)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton26)))
+                        .addComponent(BtnHapusMhs)))
                 .addContainerGap())
         );
         jPanel35Layout.setVerticalGroup(
@@ -1142,14 +1143,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel28)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel35Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton24))
+                    .addComponent(txtCariMhs, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahMhs))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane16, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel35Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton25)
-                    .addComponent(jButton26))
+                    .addComponent(BtnUbahMhs)
+                    .addComponent(BtnHapusMhs))
                 .addContainerGap())
         );
 
@@ -1170,7 +1171,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Mahasiswa", jPanel6);
 
-        TblJadwalKelas7.setModel(new javax.swing.table.DefaultTableModel(
+        TblPeriodeKuliah.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -1235,18 +1236,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane17.setViewportView(TblJadwalKelas7);
+        jScrollPane17.setViewportView(TblPeriodeKuliah);
 
         jLabel29.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel29.setText("Jadwal");
 
-        jTextField7.setText("Cari...");
+        txtCariPeriodeKuliah.setText("Cari...");
 
-        jButton27.setText("+ Tambah");
+        BtnTambahPeriodeKuliah.setText("+ Tambah");
 
-        jButton28.setText("Ubah");
+        BtnUbahPeriodeKuliah.setText("Ubah");
 
-        jButton29.setText("Hapus");
+        BtnHapusPeriodeKuliah.setText("Hapus");
 
         javax.swing.GroupLayout jPanel36Layout = new javax.swing.GroupLayout(jPanel36);
         jPanel36.setLayout(jPanel36Layout);
@@ -1260,14 +1261,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel36Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel29)
                             .addGroup(jPanel36Layout.createSequentialGroup()
-                                .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariPeriodeKuliah, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton27)))
+                                .addComponent(BtnTambahPeriodeKuliah)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel36Layout.createSequentialGroup()
-                        .addComponent(jButton28)
+                        .addComponent(BtnUbahPeriodeKuliah)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton29)))
+                        .addComponent(BtnHapusPeriodeKuliah)))
                 .addContainerGap())
         );
         jPanel36Layout.setVerticalGroup(
@@ -1277,14 +1278,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel29)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel36Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton27))
+                    .addComponent(txtCariPeriodeKuliah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahPeriodeKuliah))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane17, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel36Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton28)
-                    .addComponent(jButton29))
+                    .addComponent(BtnUbahPeriodeKuliah)
+                    .addComponent(BtnHapusPeriodeKuliah))
                 .addContainerGap())
         );
 
@@ -1305,7 +1306,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Periode Kuliah", jPanel3);
 
-        TblJadwalKelas1.setModel(new javax.swing.table.DefaultTableModel(
+        TblJadwal.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null, null, null, null, null},
@@ -1362,18 +1363,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "No", "Kode MK", "Matakuliah", "Kode Dosen", "Dosen", "Nama Dosen", "Periode", "Kelas", "Hari", "Jam", "Ruang", "Kapasitas"
             }
         ));
-        jScrollPane9.setViewportView(TblJadwalKelas1);
+        jScrollPane9.setViewportView(TblJadwal);
 
         jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel17.setText("Jadwal");
 
-        jTextField1.setText("Cari...");
+        txtCariJadwal.setText("Cari...");
 
-        jButton9.setText("+ Tambah");
+        BtnTambahJadwal.setText("+ Tambah");
 
-        jButton10.setText("Ubah");
+        BtnUbahJadwal.setText("Ubah");
 
-        jButton11.setText("Hapus");
+        BtnHapusJadwal.setText("Hapus");
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -1387,14 +1388,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel17)
                             .addGroup(jPanel8Layout.createSequentialGroup()
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariJadwal, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton9)))
+                                .addComponent(BtnTambahJadwal)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel8Layout.createSequentialGroup()
-                        .addComponent(jButton10)
+                        .addComponent(BtnUbahJadwal)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton11)))
+                        .addComponent(BtnHapusJadwal)))
                 .addContainerGap())
         );
         jPanel8Layout.setVerticalGroup(
@@ -1404,20 +1405,20 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel17)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton9))
+                    .addComponent(txtCariJadwal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahJadwal))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, 445, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton10)
-                    .addComponent(jButton11))
+                    .addComponent(BtnUbahJadwal)
+                    .addComponent(BtnHapusJadwal))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Jadwal", jPanel8);
 
-        TblJadwalKelas8.setModel(new javax.swing.table.DefaultTableModel(
+        TblKst.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -1474,18 +1475,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "No", "Nim", "Mahasiswa", "Periode", "Tanggal Isi"
             }
         ));
-        jScrollPane18.setViewportView(TblJadwalKelas8);
+        jScrollPane18.setViewportView(TblKst);
 
         jLabel30.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel30.setText("Jadwal");
 
-        jTextField8.setText("Cari...");
+        txtCariKst.setText("Cari...");
 
-        jButton30.setText("+ Tambah");
+        BtnTambahKst.setText("+ Tambah");
 
-        jButton31.setText("Ubah");
+        BtnUbahKst.setText("Ubah");
 
-        jButton32.setText("Hapus");
+        BtnHapusKst.setText("Hapus");
 
         javax.swing.GroupLayout jPanel37Layout = new javax.swing.GroupLayout(jPanel37);
         jPanel37.setLayout(jPanel37Layout);
@@ -1499,14 +1500,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel37Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel30)
                             .addGroup(jPanel37Layout.createSequentialGroup()
-                                .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariKst, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton30)))
+                                .addComponent(BtnTambahKst)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel37Layout.createSequentialGroup()
-                        .addComponent(jButton31)
+                        .addComponent(BtnUbahKst)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton32)))
+                        .addComponent(BtnHapusKst)))
                 .addContainerGap())
         );
         jPanel37Layout.setVerticalGroup(
@@ -1516,14 +1517,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel30)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel37Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton30))
+                    .addComponent(txtCariKst, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahKst))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane18, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel37Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton31)
-                    .addComponent(jButton32))
+                    .addComponent(BtnUbahKst)
+                    .addComponent(BtnHapusKst))
                 .addContainerGap())
         );
 
@@ -1544,7 +1545,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("KST", jPanel9);
 
-        TblJadwalKelas9.setModel(new javax.swing.table.DefaultTableModel(
+        TblKstDetail.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -1601,18 +1602,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "No", "KST", "Jadwal", "Nilai"
             }
         ));
-        jScrollPane19.setViewportView(TblJadwalKelas9);
+        jScrollPane19.setViewportView(TblKstDetail);
 
         jLabel31.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel31.setText("Jadwal");
 
-        jTextField9.setText("Cari...");
+        txtCariKstDetail.setText("Cari...");
 
-        jButton33.setText("+ Tambah");
+        BtnTambahKstdetail.setText("+ Tambah");
 
-        jButton34.setText("Ubah");
+        BtnUbahKstDetail.setText("Ubah");
 
-        jButton35.setText("Hapus");
+        BtnHapusKstDetail.setText("Hapus");
 
         javax.swing.GroupLayout jPanel38Layout = new javax.swing.GroupLayout(jPanel38);
         jPanel38.setLayout(jPanel38Layout);
@@ -1626,14 +1627,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel38Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel31)
                             .addGroup(jPanel38Layout.createSequentialGroup()
-                                .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariKstDetail, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton33)))
+                                .addComponent(BtnTambahKstdetail)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel38Layout.createSequentialGroup()
-                        .addComponent(jButton34)
+                        .addComponent(BtnUbahKstDetail)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton35)))
+                        .addComponent(BtnHapusKstDetail)))
                 .addContainerGap())
         );
         jPanel38Layout.setVerticalGroup(
@@ -1643,14 +1644,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel31)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel38Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton33))
+                    .addComponent(txtCariKstDetail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahKstdetail))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane19, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel38Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton34)
-                    .addComponent(jButton35))
+                    .addComponent(BtnUbahKstDetail)
+                    .addComponent(BtnHapusKstDetail))
                 .addContainerGap())
         );
 
@@ -1733,13 +1734,13 @@ public class AdminFrame extends javax.swing.JFrame {
         jLabel32.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel32.setText("Jadwal");
 
-        jTextField10.setText("Cari...");
+        txtCariTugas.setText("Cari...");
 
-        jButton36.setText("+ Tambah");
+        BtnTambahTugas.setText("+ Tambah");
 
-        jButton37.setText("Ubah");
+        BtnUbahTugas.setText("Ubah");
 
-        jButton38.setText("Hapus");
+        BtnHapusTugas.setText("Hapus");
 
         javax.swing.GroupLayout jPanel39Layout = new javax.swing.GroupLayout(jPanel39);
         jPanel39.setLayout(jPanel39Layout);
@@ -1753,14 +1754,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel39Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel32)
                             .addGroup(jPanel39Layout.createSequentialGroup()
-                                .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariTugas, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton36)))
+                                .addComponent(BtnTambahTugas)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel39Layout.createSequentialGroup()
-                        .addComponent(jButton37)
+                        .addComponent(BtnUbahTugas)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton38)))
+                        .addComponent(BtnHapusTugas)))
                 .addContainerGap())
         );
         jPanel39Layout.setVerticalGroup(
@@ -1770,14 +1771,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel32)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel39Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton36))
+                    .addComponent(txtCariTugas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahTugas))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane20, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel39Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton37)
-                    .addComponent(jButton38))
+                    .addComponent(BtnUbahTugas)
+                    .addComponent(BtnHapusTugas))
                 .addContainerGap())
         );
 
@@ -1798,7 +1799,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Tugas", jPanel11);
 
-        TblJadwalKelas11.setModel(new javax.swing.table.DefaultTableModel(
+        TblPengumpulanTugas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -1855,18 +1856,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 "No", "Tugas", "KST", "Waktu Kumpul", "Jawaban", "Nilai"
             }
         ));
-        jScrollPane21.setViewportView(TblJadwalKelas11);
+        jScrollPane21.setViewportView(TblPengumpulanTugas);
 
         jLabel33.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel33.setText("Jadwal");
 
-        jTextField11.setText("Cari...");
+        txtCariPengumpulanTugas.setText("Cari...");
 
-        jButton39.setText("+ Tambah");
+        BtnTambahPengumpulanTugas.setText("+ Tambah");
 
-        jButton40.setText("Ubah");
+        BtnUbahPengumpulanTugas.setText("Ubah");
 
-        jButton41.setText("Hapus");
+        BtnHapusPengumpulanTugas.setText("Hapus");
 
         javax.swing.GroupLayout jPanel40Layout = new javax.swing.GroupLayout(jPanel40);
         jPanel40.setLayout(jPanel40Layout);
@@ -1880,14 +1881,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel40Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel33)
                             .addGroup(jPanel40Layout.createSequentialGroup()
-                                .addComponent(jTextField11, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariPengumpulanTugas, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton39)))
+                                .addComponent(BtnTambahPengumpulanTugas)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel40Layout.createSequentialGroup()
-                        .addComponent(jButton40)
+                        .addComponent(BtnUbahPengumpulanTugas)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton41)))
+                        .addComponent(BtnHapusPengumpulanTugas)))
                 .addContainerGap())
         );
         jPanel40Layout.setVerticalGroup(
@@ -1897,14 +1898,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel33)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel40Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton39))
+                    .addComponent(txtCariPengumpulanTugas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahPengumpulanTugas))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane21, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel40Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton40)
-                    .addComponent(jButton41))
+                    .addComponent(BtnUbahPengumpulanTugas)
+                    .addComponent(BtnHapusPengumpulanTugas))
                 .addContainerGap())
         );
 
@@ -1946,7 +1947,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Pengumpulan Tugas", jPanel12);
 
-        TblJadwalKelas12.setModel(new javax.swing.table.DefaultTableModel(
+        TblPengguna.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -2003,18 +2004,20 @@ public class AdminFrame extends javax.swing.JFrame {
                 "No", "Usser Name", "Role", "Nim", "Nidn", "Email"
             }
         ));
-        jScrollPane22.setViewportView(TblJadwalKelas12);
+        jScrollPane22.setViewportView(TblPengguna);
 
         jLabel34.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel34.setText("Jadwal");
 
-        jTextField12.setText("Cari...");
+        txtCariPengguna.setText("Cari...");
 
-        jButton42.setText("+ Tambah");
+        BtnTambahPengguna.setText("+ Tambah");
 
-        jButton43.setText("Ubah");
+        BtnUbahPengguna.setText("Ubah");
 
-        jButton44.setText("Hapus");
+        BtnHapusPengguna.setText("Hapus");
+
+        CmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Admin", "Mahasiswa", "Dosen" }));
 
         javax.swing.GroupLayout jPanel41Layout = new javax.swing.GroupLayout(jPanel41);
         jPanel41.setLayout(jPanel41Layout);
@@ -2025,17 +2028,19 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGroup(jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane22, javax.swing.GroupLayout.DEFAULT_SIZE, 961, Short.MAX_VALUE)
                     .addGroup(jPanel41Layout.createSequentialGroup()
+                        .addComponent(BtnUbahPengguna)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(BtnHapusPengguna))
+                    .addGroup(jPanel41Layout.createSequentialGroup()
                         .addGroup(jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel34)
                             .addGroup(jPanel41Layout.createSequentialGroup()
-                                .addComponent(jTextField12, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCariPengguna, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton42)))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPanel41Layout.createSequentialGroup()
-                        .addComponent(jButton43)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton44)))
+                                .addComponent(BtnTambahPengguna)
+                                .addGap(18, 18, 18)
+                                .addComponent(CmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel41Layout.setVerticalGroup(
@@ -2045,14 +2050,15 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel34)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton42))
+                    .addComponent(txtCariPengguna, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BtnTambahPengguna)
+                    .addComponent(CmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane22, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton43)
-                    .addComponent(jButton44))
+                    .addComponent(BtnUbahPengguna)
+                    .addComponent(BtnHapusPengguna))
                 .addContainerGap())
         );
 
@@ -2073,8 +2079,8 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Pengguna", jPanel13);
 
-        jButton1.setText("Log Out");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        BtnLogoutAdmin.setText("Log Out");
+        BtnLogoutAdmin.addActionListener(this::BtnLogoutAdminActionPerformed);
 
         jLabel23.setFont(new java.awt.Font("Segoe UI", 1, 50)); // NOI18N
         jLabel23.setText("SIMAK");
@@ -2092,7 +2098,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jTabbedPane1)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(BtnLogoutAdmin, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -2104,16 +2110,16 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 606, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton1)
+                .addComponent(BtnLogoutAdmin)
                 .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void BtnLogoutAdminActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLogoutAdminActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_BtnLogoutAdminActionPerformed
 
     /**
      * @param args the command line arguments
@@ -2141,55 +2147,53 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTable TblJadwalKelas1;
+    private javax.swing.JButton BtnHapusDosen;
+    private javax.swing.JButton BtnHapusJadwal;
+    private javax.swing.JButton BtnHapusKst;
+    private javax.swing.JButton BtnHapusKstDetail;
+    private javax.swing.JButton BtnHapusMhs;
+    private javax.swing.JButton BtnHapusPengguna;
+    private javax.swing.JButton BtnHapusPengumpulanTugas;
+    private javax.swing.JButton BtnHapusPeriodeKuliah;
+    private javax.swing.JButton BtnHapusPrgramstudi;
+    private javax.swing.JButton BtnHapusTugas;
+    private javax.swing.JButton BtnHapusfakultas;
+    private javax.swing.JButton BtnLogoutAdmin;
+    private javax.swing.JButton BtnTambahDosen;
+    private javax.swing.JButton BtnTambahJadwal;
+    private javax.swing.JButton BtnTambahKst;
+    private javax.swing.JButton BtnTambahKstdetail;
+    private javax.swing.JButton BtnTambahMatakuliah;
+    private javax.swing.JButton BtnTambahMhs;
+    private javax.swing.JButton BtnTambahPengguna;
+    private javax.swing.JButton BtnTambahPengumpulanTugas;
+    private javax.swing.JButton BtnTambahPeriodeKuliah;
+    private javax.swing.JButton BtnTambahPrgramstudi;
+    private javax.swing.JButton BtnTambahTugas;
+    private javax.swing.JButton BtnUbahDosen;
+    private javax.swing.JButton BtnUbahJadwal;
+    private javax.swing.JButton BtnUbahKst;
+    private javax.swing.JButton BtnUbahKstDetail;
+    private javax.swing.JButton BtnUbahMhs;
+    private javax.swing.JButton BtnUbahPengguna;
+    private javax.swing.JButton BtnUbahPengumpulanTugas;
+    private javax.swing.JButton BtnUbahPeriodeKuliah;
+    private javax.swing.JButton BtnUbahPrgramstudi;
+    private javax.swing.JButton BtnUbahTugas;
+    private javax.swing.JButton BtnUbahfakultas;
+    private javax.swing.JButton Btntambahfakultas;
+    private javax.swing.JComboBox<String> CmbRole;
+    private javax.swing.JTable TblDosen;
+    private javax.swing.JTable TblJadwal;
     private javax.swing.JTable TblJadwalKelas10;
-    private javax.swing.JTable TblJadwalKelas11;
-    private javax.swing.JTable TblJadwalKelas12;
-    private javax.swing.JTable TblJadwalKelas2;
-    private javax.swing.JTable TblJadwalKelas3;
-    private javax.swing.JTable TblJadwalKelas4;
-    private javax.swing.JTable TblJadwalKelas5;
-    private javax.swing.JTable TblJadwalKelas6;
-    private javax.swing.JTable TblJadwalKelas7;
-    private javax.swing.JTable TblJadwalKelas8;
-    private javax.swing.JTable TblJadwalKelas9;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton10;
-    private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton12;
-    private javax.swing.JButton jButton13;
-    private javax.swing.JButton jButton14;
-    private javax.swing.JButton jButton15;
-    private javax.swing.JButton jButton16;
-    private javax.swing.JButton jButton17;
-    private javax.swing.JButton jButton18;
-    private javax.swing.JButton jButton19;
-    private javax.swing.JButton jButton20;
-    private javax.swing.JButton jButton21;
-    private javax.swing.JButton jButton22;
-    private javax.swing.JButton jButton23;
-    private javax.swing.JButton jButton24;
-    private javax.swing.JButton jButton25;
-    private javax.swing.JButton jButton26;
-    private javax.swing.JButton jButton27;
-    private javax.swing.JButton jButton28;
-    private javax.swing.JButton jButton29;
-    private javax.swing.JButton jButton30;
-    private javax.swing.JButton jButton31;
-    private javax.swing.JButton jButton32;
-    private javax.swing.JButton jButton33;
-    private javax.swing.JButton jButton34;
-    private javax.swing.JButton jButton35;
-    private javax.swing.JButton jButton36;
-    private javax.swing.JButton jButton37;
-    private javax.swing.JButton jButton38;
-    private javax.swing.JButton jButton39;
-    private javax.swing.JButton jButton40;
-    private javax.swing.JButton jButton41;
-    private javax.swing.JButton jButton42;
-    private javax.swing.JButton jButton43;
-    private javax.swing.JButton jButton44;
-    private javax.swing.JButton jButton9;
+    private javax.swing.JTable TblKst;
+    private javax.swing.JTable TblKstDetail;
+    private javax.swing.JTable TblMataKuliah;
+    private javax.swing.JTable TblMhs;
+    private javax.swing.JTable TblPengguna;
+    private javax.swing.JTable TblPengumpulanTugas;
+    private javax.swing.JTable TblPeriodeKuliah;
+    private javax.swing.JTable Tblprgramstudi;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel16;
@@ -2219,23 +2223,12 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel14;
     private javax.swing.JPanel jPanel15;
-    private javax.swing.JPanel jPanel16;
     private javax.swing.JPanel jPanel17;
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel19;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel20;
-    private javax.swing.JPanel jPanel21;
-    private javax.swing.JPanel jPanel22;
-    private javax.swing.JPanel jPanel23;
-    private javax.swing.JPanel jPanel24;
-    private javax.swing.JPanel jPanel25;
-    private javax.swing.JPanel jPanel26;
-    private javax.swing.JPanel jPanel27;
-    private javax.swing.JPanel jPanel28;
-    private javax.swing.JPanel jPanel29;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel30;
     private javax.swing.JPanel jPanel31;
     private javax.swing.JPanel jPanel32;
     private javax.swing.JPanel jPanel33;
@@ -2267,17 +2260,31 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane22;
     private javax.swing.JScrollPane jScrollPane9;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField10;
-    private javax.swing.JTextField jTextField11;
-    private javax.swing.JTextField jTextField12;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
-    private javax.swing.JTextField jTextField7;
-    private javax.swing.JTextField jTextField8;
-    private javax.swing.JTextField jTextField9;
+    private javax.swing.JPanel pnldsn;
+    private javax.swing.JPanel pnljadwalaktif;
+    private javax.swing.JPanel pnlketerisiakelas;
+    private javax.swing.JPanel pnlkstperiodeaktif;
+    private javax.swing.JPanel pnlmahasiswaaktif;
+    private javax.swing.JPanel pnlmatkul;
+    private javax.swing.JPanel pnlmhs;
+    private javax.swing.JPanel pnlmhsperangkatan;
+    private javax.swing.JPanel pnlmhsprodi;
+    private javax.swing.JPanel pnlprogramstudi;
+    private javax.swing.JPanel pnlratarata;
+    private javax.swing.JTable tblfakultas;
+    private javax.swing.JTextField txtCariDosen;
+    private javax.swing.JTextField txtCariJadwal;
+    private javax.swing.JTextField txtCariKst;
+    private javax.swing.JTextField txtCariKstDetail;
+    private javax.swing.JTextField txtCariMatakuliah;
+    private javax.swing.JTextField txtCariMhs;
+    private javax.swing.JTextField txtCariPengguna;
+    private javax.swing.JTextField txtCariPengumpulanTugas;
+    private javax.swing.JTextField txtCariPeriodeKuliah;
+    private javax.swing.JTextField txtCariProgramstudi;
+    private javax.swing.JTextField txtCariTugas;
+    private javax.swing.JButton txtHapusMatakuliah;
+    private javax.swing.JButton txtUbahMatakuliah;
+    private javax.swing.JTextField txtcarifakultas;
     // End of variables declaration//GEN-END:variables
 }
