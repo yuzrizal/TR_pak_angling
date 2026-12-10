@@ -15,35 +15,72 @@ public class PeriodeKuliahDao implements GenericDao<PeriodeKuliah, Integer> {
 
     @Override
     public boolean insert(PeriodeKuliah p) throws SQLException {
+        String deactivateSql = "UPDATE periode_kuliah SET aktif = FALSE";
         String sql = "INSERT INTO periode_kuliah (tahun_ajaran, semester, aktif) VALUES (?, ?, ?)";
-        try (Connection conn = DbConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setString(1, p.getTahunAjaran());
-            ps.setString(2, p.getSemester());
-            ps.setBoolean(3, p.isAktif());
-            int rows = ps.executeUpdate();
-            if (rows > 0) {
-                try (ResultSet keys = ps.getGeneratedKeys()) {
-                    if (keys.next()) {
-                        p.setIdPeriode(keys.getInt(1));
+        try (Connection conn = DbConnection.getConnection()) {
+            boolean oldAutoCommit = conn.getAutoCommit();
+            conn.setAutoCommit(false);
+            try {
+                if (p.isAktif()) {
+                    try (PreparedStatement psDeact = conn.prepareStatement(deactivateSql)) {
+                        psDeact.executeUpdate();
                     }
                 }
-                return true;
+                try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                    ps.setString(1, p.getTahunAjaran());
+                    ps.setString(2, p.getSemester());
+                    ps.setBoolean(3, p.isAktif());
+                    int rows = ps.executeUpdate();
+                    if (rows > 0) {
+                        try (ResultSet keys = ps.getGeneratedKeys()) {
+                            if (keys.next()) {
+                                p.setIdPeriode(keys.getInt(1));
+                            }
+                        }
+                        conn.commit();
+                        return true;
+                    }
+                }
+                conn.rollback();
+                return false;
+            } catch (SQLException ex) {
+                conn.rollback();
+                throw ex;
+            } finally {
+                conn.setAutoCommit(oldAutoCommit);
             }
-            return false;
         }
     }
 
     @Override
     public boolean update(PeriodeKuliah p) throws SQLException {
+        String deactivateSql = "UPDATE periode_kuliah SET aktif = FALSE WHERE id_periode <> ?";
         String sql = "UPDATE periode_kuliah SET tahun_ajaran = ?, semester = ?, aktif = ? WHERE id_periode = ?";
-        try (Connection conn = DbConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, p.getTahunAjaran());
-            ps.setString(2, p.getSemester());
-            ps.setBoolean(3, p.isAktif());
-            ps.setInt(4, p.getIdPeriode());
-            return ps.executeUpdate() > 0;
+        try (Connection conn = DbConnection.getConnection()) {
+            boolean oldAutoCommit = conn.getAutoCommit();
+            conn.setAutoCommit(false);
+            try {
+                if (p.isAktif()) {
+                    try (PreparedStatement psDeact = conn.prepareStatement(deactivateSql)) {
+                        psDeact.setInt(1, p.getIdPeriode());
+                        psDeact.executeUpdate();
+                    }
+                }
+                try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                    ps.setString(1, p.getTahunAjaran());
+                    ps.setString(2, p.getSemester());
+                    ps.setBoolean(3, p.isAktif());
+                    ps.setInt(4, p.getIdPeriode());
+                    boolean ok = ps.executeUpdate() > 0;
+                    conn.commit();
+                    return ok;
+                }
+            } catch (SQLException ex) {
+                conn.rollback();
+                throw ex;
+            } finally {
+                conn.setAutoCommit(oldAutoCommit);
+            }
         }
     }
 

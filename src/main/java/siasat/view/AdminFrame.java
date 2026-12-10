@@ -7,13 +7,19 @@ package siasat.view;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -21,6 +27,8 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.event.DocumentEvent;
@@ -2196,7 +2204,25 @@ public class AdminFrame extends javax.swing.JFrame {
         dispose();
     }//GEN-LAST:event_BtnLogoutAdminActionPerformed
 
+    private static final String SEARCH_PLACEHOLDER = "Cari...";
+    private static final String PROP_PLACEHOLDER_TOGGLE = "placeholderToggle";
+
     private void initCustomLogic() {
+        setLocationRelativeTo(null);
+
+        makeTableReadOnly(tblfakultas);
+        makeTableReadOnly(Tblprgramstudi);
+        makeTableReadOnly(TblMataKuliah);
+        makeTableReadOnly(TblDosen);
+        makeTableReadOnly(TblMhs);
+        makeTableReadOnly(TblPeriodeKuliah);
+        makeTableReadOnly(TblJadwal);
+        makeTableReadOnly(TblKst);
+        makeTableReadOnly(TblKstDetail);
+        makeTableReadOnly(TblJadwalKelas10);
+        makeTableReadOnly(TblPengumpulanTugas);
+        makeTableReadOnly(TblPengguna);
+
         // Search listeners
         bindSearch(txtcarifakultas, this::loadFakultas);
         bindSearch(txtCariProgramstudi, this::loadProdi);
@@ -2277,12 +2303,55 @@ public class AdminFrame extends javax.swing.JFrame {
         loadAllData();
     }
 
-    private void bindSearch(JTextField field, Runnable action) {
-        field.getDocument().addDocumentListener(new DocumentListener() {
-            @Override public void insertUpdate(DocumentEvent e) { action.run(); }
-            @Override public void removeUpdate(DocumentEvent e) { action.run(); }
-            @Override public void changedUpdate(DocumentEvent e) { action.run(); }
+    private void makeTableReadOnly(JTable table) {
+        DefaultTableModel old = (DefaultTableModel) table.getModel();
+        String[] cols = new String[old.getColumnCount()];
+        for (int i = 0; i < cols.length; i++) {
+            cols[i] = old.getColumnName(i);
+        }
+        table.setModel(new DefaultTableModel(cols, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
         });
+    }
+
+    private void bindSearch(JTextField field, Runnable action) {
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (SEARCH_PLACEHOLDER.equals(field.getText().trim())) {
+                    field.putClientProperty(PROP_PLACEHOLDER_TOGGLE, Boolean.TRUE);
+                    field.setText("");
+                    field.putClientProperty(PROP_PLACEHOLDER_TOGGLE, Boolean.FALSE);
+                }
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (field.getText().trim().isEmpty()) {
+                    field.putClientProperty(PROP_PLACEHOLDER_TOGGLE, Boolean.TRUE);
+                    field.setText(SEARCH_PLACEHOLDER);
+                    field.putClientProperty(PROP_PLACEHOLDER_TOGGLE, Boolean.FALSE);
+                }
+            }
+        });
+        field.getDocument().addDocumentListener(new DocumentListener() {
+            private void trigger() {
+                if (!Boolean.TRUE.equals(field.getClientProperty(PROP_PLACEHOLDER_TOGGLE))) {
+                    action.run();
+                }
+            }
+            @Override public void insertUpdate(DocumentEvent e) { trigger(); }
+            @Override public void removeUpdate(DocumentEvent e) { trigger(); }
+            @Override public void changedUpdate(DocumentEvent e) { trigger(); }
+        });
+    }
+
+    private String getSearchKeyword(JTextField field) {
+        String text = field.getText() != null ? field.getText().trim() : "";
+        return SEARCH_PLACEHOLDER.equalsIgnoreCase(text) ? "" : text;
     }
 
     private void loadAllData() {
@@ -2306,39 +2375,115 @@ public class AdminFrame extends javax.swing.JFrame {
             PeriodeKuliah active = periodeDao.findActive();
             jLabel2.setText(active != null ? "Periode " + active : "Tidak ada periode aktif");
 
-            setPanelValue(pnlmhs, String.valueOf(listMahasiswa.size()));
-            setPanelValue(pnldsn, String.valueOf(listDosen.size()));
-            setPanelValue(pnlprogramstudi, String.valueOf(listProdi.size()));
-            setPanelValue(pnlmatkul, String.valueOf(listMataKuliah.size()));
-            long jadwalAktif = active == null ? 0 : listJadwal.stream().filter(j -> j.getIdPeriode() == active.getIdPeriode()).count();
-            setPanelValue(pnljadwalaktif, String.valueOf(jadwalAktif));
-            long kstAktif = active == null ? 0 : listKst.stream().filter(k -> k.getIdPeriode() == active.getIdPeriode()).count();
-            setPanelValue(pnlkstperiodeaktif, String.valueOf(kstAktif));
-            setPanelValue(pnlmahasiswaaktif, String.valueOf(kstAktif));
+            List<Mahasiswa> allMhs = mahasiswaDao.findAll();
+            List<Dosen> allDsn = dosenDao.findAll();
+            List<Prodi> allProdi = prodiDao.findAll();
+            List<MataKuliah> allMk = mataKuliahDao.findAll();
+            List<Jadwal> allJadwal = jadwalDao.findAll();
+            List<Kst> allKst = kstDao.findAll();
+            List<KstDetail> allDetail = kstDao.findAllDetails();
 
-            double avgNilai = listKstDetail.stream()
+            setCardValue(pnlmhs, "Mahasiswa", String.valueOf(allMhs.size()));
+            setCardValue(pnldsn, "Dosen", String.valueOf(allDsn.size()));
+            setCardValue(pnlprogramstudi, "Program Studi", String.valueOf(allProdi.size()));
+            setCardValue(pnlmatkul, "Mata Kuliah", String.valueOf(allMk.size()));
+            long jadwalAktif = active == null ? 0 : allJadwal.stream().filter(j -> j.getIdPeriode() == active.getIdPeriode()).count();
+            setCardValue(pnljadwalaktif, "Jadwal Aktif", String.valueOf(jadwalAktif));
+            long kstAktif = active == null ? 0 : allKst.stream().filter(k -> k.getIdPeriode() == active.getIdPeriode()).count();
+            setCardValue(pnlkstperiodeaktif, "KST Periode Aktif", String.valueOf(kstAktif));
+
+            double avgNilai = allDetail.stream()
                     .filter(kd -> kd.getNilaiAngka() != null)
                     .mapToDouble(KstDetail::getNilaiAngka)
                     .average()
                     .orElse(0.0);
-            setPanelValue(pnlratarata, String.format("%.2f", avgNilai));
+            setCardValue(pnlratarata, "Rata rata Nilai", String.format("%.2f", avgNilai));
 
-            int totalKap = listJadwal.stream().mapToInt(Jadwal::getKapasitas).sum();
-            int totalTerisi = listJadwal.stream().mapToInt(Jadwal::getTerisi).sum();
-            setPanelValue(pnlketerisiakelas, totalKap > 0 ? (totalTerisi * 100 / totalKap) + "%" : "0%");
-            setPanelValue(pnlmhsprodi, listProdi.size() + " Prodi");
-            setPanelValue(pnlmhsperangkatan, listMahasiswa.size() + " Mhs");
+            // Panel 1: Mahasiswa per Prodi
+            Map<Integer, Long> mhsByProdi = new LinkedHashMap<>();
+            for (Mahasiswa m : allMhs) {
+                mhsByProdi.merge(m.getIdProdi(), 1L, Long::sum);
+            }
+            DefaultTableModel mProdi = createReadOnlyModel("Program Studi", "Jenjang", "Jumlah");
+            for (Prodi pr : allProdi) {
+                mProdi.addRow(new Object[]{pr.getNamaProdi(), pr.getJenjang(), mhsByProdi.getOrDefault(pr.getIdProdi(), 0L)});
+            }
+            setSummaryTablePanel(pnlmhsprodi, "Mahasiswa per Program Studi", mProdi);
+
+            // Panel 2: Mahasiswa per Angkatan
+            Map<Integer, Long> mhsByAngkatan = new TreeMap<>();
+            for (Mahasiswa m : allMhs) {
+                mhsByAngkatan.merge(m.getAngkatan(), 1L, Long::sum);
+            }
+            DefaultTableModel mAngkatan = createReadOnlyModel("Angkatan", "Jumlah Mahasiswa");
+            for (Map.Entry<Integer, Long> entry : mhsByAngkatan.entrySet()) {
+                mAngkatan.addRow(new Object[]{entry.getKey(), entry.getValue()});
+            }
+            setSummaryTablePanel(pnlmhsperangkatan, "Mahasiswa per Angkatan", mAngkatan);
+
+            // Panel 3: Mahasiswa Aktif Periode Ini
+            DefaultTableModel mAktif = createReadOnlyModel("NIM", "Nama Mahasiswa", "Tanggal Isi KST");
+            if (active != null) {
+                for (Kst k : allKst) {
+                    if (k.getIdPeriode() == active.getIdPeriode()) {
+                        mAktif.addRow(new Object[]{k.getNim(), k.getNamaMahasiswa(), k.getTglIsi()});
+                    }
+                }
+            }
+            setSummaryTablePanel(pnlmahasiswaaktif, "Mahasiswa Aktif (" + kstAktif + ")", mAktif);
+
+            // Panel 4: Keterisian Kelas
+            int totalKap = 0;
+            int totalTerisi = 0;
+            DefaultTableModel mKelas = createReadOnlyModel("Mata Kuliah", "Kelas", "Terisi / Kapasitas", "Persentase");
+            for (Jadwal j : allJadwal) {
+                if (active == null || j.getIdPeriode() == active.getIdPeriode()) {
+                    totalKap += j.getKapasitas();
+                    totalTerisi += j.getTerisi();
+                    int pct = j.getKapasitas() > 0 ? (j.getTerisi() * 100 / j.getKapasitas()) : 0;
+                    mKelas.addRow(new Object[]{j.getKodeMk() + " - " + j.getNamaMk(), j.getKelas(), j.getTerisi() + "/" + j.getKapasitas(), pct + "%"});
+                }
+            }
+            String totalPct = totalKap > 0 ? (totalTerisi * 100 / totalKap) + "%" : "0%";
+            setSummaryTablePanel(pnlketerisiakelas, "Keterisian Kelas (Total " + totalPct + ")", mKelas);
         } catch (SQLException ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error refreshing dashboard", ex);
         }
     }
 
-    private void setPanelValue(JPanel panel, String value) {
+    private DefaultTableModel createReadOnlyModel(String... columns) {
+        return new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+    }
+
+    private void setCardValue(JPanel panel, String title, String value) {
         panel.removeAll();
-        panel.setLayout(new BorderLayout());
-        JLabel lbl = new JLabel(value, SwingConstants.CENTER);
-        lbl.setFont(new Font("Segoe UI", Font.BOLD, 20));
-        panel.add(lbl, BorderLayout.CENTER);
+        panel.setLayout(new BorderLayout(4, 4));
+        JLabel lblVal = new JLabel(value, SwingConstants.CENTER);
+        lblVal.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        JLabel lblTitle = new JLabel(title, SwingConstants.CENTER);
+        lblTitle.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        lblTitle.setBorder(BorderFactory.createEmptyBorder(0, 4, 6, 4));
+        panel.add(lblVal, BorderLayout.CENTER);
+        panel.add(lblTitle, BorderLayout.SOUTH);
+        panel.revalidate();
+        panel.repaint();
+    }
+
+    private void setSummaryTablePanel(JPanel panel, String title, DefaultTableModel model) {
+        panel.removeAll();
+        panel.setLayout(new BorderLayout(4, 4));
+        JLabel lblTitle = new JLabel(title);
+        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblTitle.setBorder(BorderFactory.createEmptyBorder(6, 8, 2, 8));
+        JTable tbl = new JTable(model);
+        tbl.setFillsViewportHeight(true);
+        panel.add(lblTitle, BorderLayout.NORTH);
+        panel.add(new JScrollPane(tbl), BorderLayout.CENTER);
         panel.revalidate();
         panel.repaint();
     }
@@ -2351,7 +2496,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== FAKULTAS ====================
     private void loadFakultas() {
         try {
-            String kw = txtcarifakultas.getText().trim();
+            String kw = getSearchKeyword(txtcarifakultas);
             listFakultas = kw.isEmpty() ? fakultasDao.findAll() : fakultasDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) tblfakultas.getModel();
             m.setRowCount(0);
@@ -2365,10 +2510,15 @@ public class AdminFrame extends javax.swing.JFrame {
 
     private void tambahFakultas() {
         String nama = JOptionPane.showInputDialog(this, "Nama Fakultas:");
-        if (nama == null || nama.trim().isEmpty()) return;
+        if (nama == null) return;
+        if (nama.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nama Fakultas wajib diisi.");
+            return;
+        }
         try {
             fakultasDao.insert(new Fakultas(0, nama.trim()));
             loadFakultas();
+            refreshDashboard();
         } catch (SQLException ex) {
             showError("Gagal menambah fakultas", ex);
         }
@@ -2382,12 +2532,17 @@ public class AdminFrame extends javax.swing.JFrame {
         }
         Fakultas f = listFakultas.get(row);
         String nama = JOptionPane.showInputDialog(this, "Nama Fakultas:", f.getNamaFakultas());
-        if (nama == null || nama.trim().isEmpty()) return;
+        if (nama == null) return;
+        if (nama.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nama Fakultas wajib diisi.");
+            return;
+        }
         try {
             f.setNamaFakultas(nama.trim());
             fakultasDao.update(f);
             loadFakultas();
             loadProdi();
+            refreshDashboard();
         } catch (SQLException ex) {
             showError("Gagal mengubah fakultas", ex);
         }
@@ -2406,6 +2561,8 @@ public class AdminFrame extends javax.swing.JFrame {
         try {
             fakultasDao.delete(f.getIdFakultas());
             loadFakultas();
+            loadProdi();
+            refreshDashboard();
         } catch (SQLException ex) {
             showError("Gagal menghapus fakultas", ex);
         }
@@ -2414,7 +2571,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== PRODI ====================
     private void loadProdi() {
         try {
-            String kw = txtCariProgramstudi.getText().trim();
+            String kw = getSearchKeyword(txtCariProgramstudi);
             listProdi = kw.isEmpty() ? prodiDao.findAll() : prodiDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) Tblprgramstudi.getModel();
             m.setRowCount(0);
@@ -2427,11 +2584,18 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahProdi() {
-        if (listFakultas.isEmpty()) {
+        List<Fakultas> allFakultas;
+        try {
+            allFakultas = fakultasDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data fakultas", ex);
+            return;
+        }
+        if (allFakultas.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Tambahkan Fakultas terlebih dahulu.");
             return;
         }
-        JComboBox<Fakultas> cmbFak = new JComboBox<>(listFakultas.toArray(new Fakultas[0]));
+        JComboBox<Fakultas> cmbFak = new JComboBox<>(allFakultas.toArray(new Fakultas[0]));
         JTextField txtNama = new JTextField();
         JComboBox<String> cmbJenjang = new JComboBox<>(new String[]{"S1", "D3", "S2", "S3"});
         JPanel p = new JPanel(new GridLayout(0, 2, 6, 6));
@@ -2440,7 +2604,10 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Jenjang:")); p.add(cmbJenjang);
 
         if (JOptionPane.showConfirmDialog(this, p, "Tambah Program Studi", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
-            if (txtNama.getText().trim().isEmpty()) return;
+            if (txtNama.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Nama Prodi wajib diisi.");
+                return;
+            }
             try {
                 Fakultas f = (Fakultas) cmbFak.getSelectedItem();
                 prodiDao.insert(new Prodi(0, f.getIdFakultas(), txtNama.getText().trim(), (String) cmbJenjang.getSelectedItem()));
@@ -2458,10 +2625,17 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Pilih prodi terlebih dahulu.");
             return;
         }
+        List<Fakultas> allFakultas;
+        try {
+            allFakultas = fakultasDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data fakultas", ex);
+            return;
+        }
         Prodi pr = listProdi.get(row);
-        JComboBox<Fakultas> cmbFak = new JComboBox<>(listFakultas.toArray(new Fakultas[0]));
-        for (int i = 0; i < listFakultas.size(); i++) {
-            if (listFakultas.get(i).getIdFakultas() == pr.getIdFakultas()) cmbFak.setSelectedIndex(i);
+        JComboBox<Fakultas> cmbFak = new JComboBox<>(allFakultas.toArray(new Fakultas[0]));
+        for (int i = 0; i < allFakultas.size(); i++) {
+            if (allFakultas.get(i).getIdFakultas() == pr.getIdFakultas()) cmbFak.setSelectedIndex(i);
         }
         JTextField txtNama = new JTextField(pr.getNamaProdi());
         JComboBox<String> cmbJenjang = new JComboBox<>(new String[]{"S1", "D3", "S2", "S3"});
@@ -2472,6 +2646,10 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Jenjang:")); p.add(cmbJenjang);
 
         if (JOptionPane.showConfirmDialog(this, p, "Ubah Program Studi", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtNama.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Nama Prodi wajib diisi.");
+                return;
+            }
             try {
                 Fakultas f = (Fakultas) cmbFak.getSelectedItem();
                 pr.setIdFakultas(f.getIdFakultas());
@@ -2479,6 +2657,10 @@ public class AdminFrame extends javax.swing.JFrame {
                 pr.setJenjang((String) cmbJenjang.getSelectedItem());
                 prodiDao.update(pr);
                 loadProdi();
+                loadMataKuliah();
+                loadDosen();
+                loadMahasiswa();
+                refreshDashboard();
             } catch (SQLException ex) {
                 showError("Gagal mengubah prodi", ex);
             }
@@ -2505,7 +2687,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== MATA KULIAH ====================
     private void loadMataKuliah() {
         try {
-            String kw = txtCariMatakuliah.getText().trim();
+            String kw = getSearchKeyword(txtCariMatakuliah);
             listMataKuliah = kw.isEmpty() ? mataKuliahDao.findAll() : mataKuliahDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) TblMataKuliah.getModel();
             m.setRowCount(0);
@@ -2518,12 +2700,19 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahMataKuliah() {
-        if (listProdi.isEmpty()) {
+        List<Prodi> allProdi;
+        try {
+            allProdi = prodiDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data prodi", ex);
+            return;
+        }
+        if (allProdi.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Tambahkan Program Studi terlebih dahulu.");
             return;
         }
         JTextField txtKode = new JTextField();
-        JComboBox<Prodi> cmbProdi = new JComboBox<>(listProdi.toArray(new Prodi[0]));
+        JComboBox<Prodi> cmbProdi = new JComboBox<>(allProdi.toArray(new Prodi[0]));
         JTextField txtNama = new JTextField();
         JTextField txtSks = new JTextField("3");
         JTextField txtSem = new JTextField("1");
@@ -2535,15 +2724,21 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Semester:")); p.add(txtSem);
 
         if (JOptionPane.showConfirmDialog(this, p, "Tambah Mata Kuliah", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            String kode = txtKode.getText().trim();
+            String nama = txtNama.getText().trim();
+            if (kode.isEmpty() || nama.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Kode MK dan Nama MK wajib diisi.");
+                return;
+            }
             try {
+                int sks = Integer.parseInt(txtSks.getText().trim());
+                int sem = Integer.parseInt(txtSem.getText().trim());
+                if (sks <= 0 || sem <= 0) {
+                    JOptionPane.showMessageDialog(this, "SKS dan Semester harus lebih dari 0.");
+                    return;
+                }
                 Prodi pr = (Prodi) cmbProdi.getSelectedItem();
-                mataKuliahDao.insert(new MataKuliah(
-                        txtKode.getText().trim(),
-                        pr.getIdProdi(),
-                        txtNama.getText().trim(),
-                        Integer.parseInt(txtSks.getText().trim()),
-                        Integer.parseInt(txtSem.getText().trim())
-                ));
+                mataKuliahDao.insert(new MataKuliah(kode, pr.getIdProdi(), nama, sks, sem));
                 loadMataKuliah();
                 refreshDashboard();
             } catch (Exception ex) {
@@ -2558,10 +2753,17 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Pilih mata kuliah terlebih dahulu.");
             return;
         }
+        List<Prodi> allProdi;
+        try {
+            allProdi = prodiDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data prodi", ex);
+            return;
+        }
         MataKuliah mk = listMataKuliah.get(row);
-        JComboBox<Prodi> cmbProdi = new JComboBox<>(listProdi.toArray(new Prodi[0]));
-        for (int i = 0; i < listProdi.size(); i++) {
-            if (listProdi.get(i).getIdProdi() == mk.getIdProdi()) cmbProdi.setSelectedIndex(i);
+        JComboBox<Prodi> cmbProdi = new JComboBox<>(allProdi.toArray(new Prodi[0]));
+        for (int i = 0; i < allProdi.size(); i++) {
+            if (allProdi.get(i).getIdProdi() == mk.getIdProdi()) cmbProdi.setSelectedIndex(i);
         }
         JTextField txtNama = new JTextField(mk.getNamaMk());
         JTextField txtSks = new JTextField(String.valueOf(mk.getSks()));
@@ -2573,14 +2775,28 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Semester:")); p.add(txtSem);
 
         if (JOptionPane.showConfirmDialog(this, p, "Ubah Mata Kuliah (" + mk.getKodeMk() + ")", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtNama.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Nama MK wajib diisi.");
+                return;
+            }
             try {
+                int sks = Integer.parseInt(txtSks.getText().trim());
+                int sem = Integer.parseInt(txtSem.getText().trim());
+                if (sks <= 0 || sem <= 0) {
+                    JOptionPane.showMessageDialog(this, "SKS dan Semester harus lebih dari 0.");
+                    return;
+                }
                 Prodi pr = (Prodi) cmbProdi.getSelectedItem();
                 mk.setIdProdi(pr.getIdProdi());
                 mk.setNamaMk(txtNama.getText().trim());
-                mk.setSks(Integer.parseInt(txtSks.getText().trim()));
-                mk.setSemester(Integer.parseInt(txtSem.getText().trim()));
+                mk.setSks(sks);
+                mk.setSemester(sem);
                 mataKuliahDao.update(mk);
                 loadMataKuliah();
+                loadJadwal();
+                loadKstDetail();
+                loadTugas();
+                refreshDashboard();
             } catch (Exception ex) {
                 showError("Gagal mengubah mata kuliah", ex);
             }
@@ -2607,7 +2823,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== DOSEN ====================
     private void loadDosen() {
         try {
-            String kw = txtCariDosen.getText().trim();
+            String kw = getSearchKeyword(txtCariDosen);
             listDosen = kw.isEmpty() ? dosenDao.findAll() : dosenDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) TblDosen.getModel();
             m.setRowCount(0);
@@ -2620,12 +2836,19 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahDosen() {
-        if (listProdi.isEmpty()) {
+        List<Prodi> allProdi;
+        try {
+            allProdi = prodiDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data prodi", ex);
+            return;
+        }
+        if (allProdi.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Tambahkan Program Studi terlebih dahulu.");
             return;
         }
         JTextField txtNidn = new JTextField();
-        JComboBox<Prodi> cmbProdi = new JComboBox<>(listProdi.toArray(new Prodi[0]));
+        JComboBox<Prodi> cmbProdi = new JComboBox<>(allProdi.toArray(new Prodi[0]));
         JTextField txtNama = new JTextField();
         JTextField txtEmail = new JTextField();
         JPanel p = new JPanel(new GridLayout(0, 2, 6, 6));
@@ -2635,6 +2858,10 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Email:")); p.add(txtEmail);
 
         if (JOptionPane.showConfirmDialog(this, p, "Tambah Dosen", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtNidn.getText().trim().isEmpty() || txtNama.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "NIDN dan Nama wajib diisi.");
+                return;
+            }
             try {
                 Prodi pr = (Prodi) cmbProdi.getSelectedItem();
                 dosenDao.insert(new Dosen(txtNidn.getText().trim(), pr.getIdProdi(), txtNama.getText().trim(), txtEmail.getText().trim()));
@@ -2652,10 +2879,17 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Pilih dosen terlebih dahulu.");
             return;
         }
+        List<Prodi> allProdi;
+        try {
+            allProdi = prodiDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data prodi", ex);
+            return;
+        }
         Dosen d = listDosen.get(row);
-        JComboBox<Prodi> cmbProdi = new JComboBox<>(listProdi.toArray(new Prodi[0]));
-        for (int i = 0; i < listProdi.size(); i++) {
-            if (listProdi.get(i).getIdProdi() == d.getIdProdi()) cmbProdi.setSelectedIndex(i);
+        JComboBox<Prodi> cmbProdi = new JComboBox<>(allProdi.toArray(new Prodi[0]));
+        for (int i = 0; i < allProdi.size(); i++) {
+            if (allProdi.get(i).getIdProdi() == d.getIdProdi()) cmbProdi.setSelectedIndex(i);
         }
         JTextField txtNama = new JTextField(d.getNama());
         JTextField txtEmail = new JTextField(d.getEmail());
@@ -2665,6 +2899,10 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Email:")); p.add(txtEmail);
 
         if (JOptionPane.showConfirmDialog(this, p, "Ubah Dosen (" + d.getNidn() + ")", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtNama.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Nama wajib diisi.");
+                return;
+            }
             try {
                 Prodi pr = (Prodi) cmbProdi.getSelectedItem();
                 d.setIdProdi(pr.getIdProdi());
@@ -2672,6 +2910,9 @@ public class AdminFrame extends javax.swing.JFrame {
                 d.setEmail(txtEmail.getText().trim());
                 dosenDao.update(d);
                 loadDosen();
+                loadJadwal();
+                loadUsers();
+                refreshDashboard();
             } catch (SQLException ex) {
                 showError("Gagal mengubah dosen", ex);
             }
@@ -2698,7 +2939,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== MAHASISWA ====================
     private void loadMahasiswa() {
         try {
-            String kw = txtCariMhs.getText().trim();
+            String kw = getSearchKeyword(txtCariMhs);
             listMahasiswa = kw.isEmpty() ? mahasiswaDao.findAll() : mahasiswaDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) TblMhs.getModel();
             m.setRowCount(0);
@@ -2711,12 +2952,19 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahMahasiswa() {
-        if (listProdi.isEmpty()) {
+        List<Prodi> allProdi;
+        try {
+            allProdi = prodiDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data prodi", ex);
+            return;
+        }
+        if (allProdi.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Tambahkan Program Studi terlebih dahulu.");
             return;
         }
         JTextField txtNim = new JTextField();
-        JComboBox<Prodi> cmbProdi = new JComboBox<>(listProdi.toArray(new Prodi[0]));
+        JComboBox<Prodi> cmbProdi = new JComboBox<>(allProdi.toArray(new Prodi[0]));
         JTextField txtNama = new JTextField();
         JTextField txtAngkatan = new JTextField("2024");
         JTextField txtEmail = new JTextField();
@@ -2728,6 +2976,10 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Email:")); p.add(txtEmail);
 
         if (JOptionPane.showConfirmDialog(this, p, "Tambah Mahasiswa", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtNim.getText().trim().isEmpty() || txtNama.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "NIM dan Nama wajib diisi.");
+                return;
+            }
             try {
                 Prodi pr = (Prodi) cmbProdi.getSelectedItem();
                 mahasiswaDao.insert(new Mahasiswa(
@@ -2751,10 +3003,17 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Pilih mahasiswa terlebih dahulu.");
             return;
         }
+        List<Prodi> allProdi;
+        try {
+            allProdi = prodiDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data prodi", ex);
+            return;
+        }
         Mahasiswa mhs = listMahasiswa.get(row);
-        JComboBox<Prodi> cmbProdi = new JComboBox<>(listProdi.toArray(new Prodi[0]));
-        for (int i = 0; i < listProdi.size(); i++) {
-            if (listProdi.get(i).getIdProdi() == mhs.getIdProdi()) cmbProdi.setSelectedIndex(i);
+        JComboBox<Prodi> cmbProdi = new JComboBox<>(allProdi.toArray(new Prodi[0]));
+        for (int i = 0; i < allProdi.size(); i++) {
+            if (allProdi.get(i).getIdProdi() == mhs.getIdProdi()) cmbProdi.setSelectedIndex(i);
         }
         JTextField txtNama = new JTextField(mhs.getNama());
         JTextField txtAngkatan = new JTextField(String.valueOf(mhs.getAngkatan()));
@@ -2766,6 +3025,10 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Email:")); p.add(txtEmail);
 
         if (JOptionPane.showConfirmDialog(this, p, "Ubah Mahasiswa (" + mhs.getNim() + ")", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtNama.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Nama wajib diisi.");
+                return;
+            }
             try {
                 Prodi pr = (Prodi) cmbProdi.getSelectedItem();
                 mhs.setIdProdi(pr.getIdProdi());
@@ -2774,6 +3037,9 @@ public class AdminFrame extends javax.swing.JFrame {
                 mhs.setEmail(txtEmail.getText().trim());
                 mahasiswaDao.update(mhs);
                 loadMahasiswa();
+                loadKst();
+                loadUsers();
+                refreshDashboard();
             } catch (Exception ex) {
                 showError("Gagal mengubah mahasiswa", ex);
             }
@@ -2800,7 +3066,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== PERIODE KULIAH ====================
     private void loadPeriode() {
         try {
-            String kw = txtCariPeriodeKuliah.getText().trim();
+            String kw = getSearchKeyword(txtCariPeriodeKuliah);
             listPeriode = kw.isEmpty() ? periodeDao.findAll() : periodeDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) TblPeriodeKuliah.getModel();
             m.setRowCount(0);
@@ -2822,6 +3088,10 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Status:")); p.add(chkAktif);
 
         if (JOptionPane.showConfirmDialog(this, p, "Tambah Periode Kuliah", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtTahun.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Tahun Ajaran wajib diisi.");
+                return;
+            }
             try {
                 periodeDao.insert(new PeriodeKuliah(0, txtTahun.getText().trim(), (String) cmbSem.getSelectedItem(), chkAktif.isSelected()));
                 loadPeriode();
@@ -2849,12 +3119,18 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Status:")); p.add(chkAktif);
 
         if (JOptionPane.showConfirmDialog(this, p, "Ubah Periode Kuliah", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtTahun.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Tahun Ajaran wajib diisi.");
+                return;
+            }
             try {
                 pk.setTahunAjaran(txtTahun.getText().trim());
                 pk.setSemester((String) cmbSem.getSelectedItem());
                 pk.setAktif(chkAktif.isSelected());
                 periodeDao.update(pk);
                 loadPeriode();
+                loadJadwal();
+                loadKst();
                 refreshDashboard();
             } catch (SQLException ex) {
                 showError("Gagal mengubah periode", ex);
@@ -2882,14 +3158,14 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== JADWAL ====================
     private void loadJadwal() {
         try {
-            String kw = txtCariJadwal.getText().trim();
+            String kw = getSearchKeyword(txtCariJadwal);
             listJadwal = kw.isEmpty() ? jadwalDao.findAll() : jadwalDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) TblJadwal.getModel();
             m.setRowCount(0);
             for (Jadwal j : listJadwal) {
                 m.addRow(new Object[]{
                     j.getIdJadwal(), j.getKodeMk(), j.getNamaMk(), j.getNidn(),
-                    j.getNidn(), j.getNamaDosen(), j.getPeriodeLabel(), j.getKelas(),
+                    j.getNidn() + " - " + j.getNamaDosen(), j.getNamaDosen(), j.getPeriodeLabel(), j.getKelas(),
                     j.getHari(), j.getJamFormatted(), j.getRuang(), j.getKapasitas()
                 });
             }
@@ -2899,10 +3175,6 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahJadwal() {
-        if (listMataKuliah.isEmpty() || listDosen.isEmpty() || listPeriode.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Pastikan Mata Kuliah, Dosen, dan Periode sudah tersedia.");
-            return;
-        }
         showJadwalDialog(null);
     }
 
@@ -2916,9 +3188,25 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void showJadwalDialog(Jadwal existing) {
-        JComboBox<MataKuliah> cmbMk = new JComboBox<>(listMataKuliah.toArray(new MataKuliah[0]));
-        JComboBox<Dosen> cmbDsn = new JComboBox<>(listDosen.toArray(new Dosen[0]));
-        JComboBox<PeriodeKuliah> cmbPer = new JComboBox<>(listPeriode.toArray(new PeriodeKuliah[0]));
+        List<MataKuliah> allMk;
+        List<Dosen> allDsn;
+        List<PeriodeKuliah> allPer;
+        try {
+            allMk = mataKuliahDao.findAll();
+            allDsn = dosenDao.findAll();
+            allPer = periodeDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data referensi jadwal", ex);
+            return;
+        }
+        if (allMk.isEmpty() || allDsn.isEmpty() || allPer.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pastikan Mata Kuliah, Dosen, dan Periode sudah tersedia.");
+            return;
+        }
+
+        JComboBox<MataKuliah> cmbMk = new JComboBox<>(allMk.toArray(new MataKuliah[0]));
+        JComboBox<Dosen> cmbDsn = new JComboBox<>(allDsn.toArray(new Dosen[0]));
+        JComboBox<PeriodeKuliah> cmbPer = new JComboBox<>(allPer.toArray(new PeriodeKuliah[0]));
         JTextField txtKelas = new JTextField(existing != null ? existing.getKelas() : "A");
         JComboBox<String> cmbHari = new JComboBox<>(new String[]{"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"});
         JTextField txtMulai = new JTextField(existing != null && existing.getJamMulai() != null ? existing.getJamMulai().toString() : "08:00");
@@ -2927,9 +3215,9 @@ public class AdminFrame extends javax.swing.JFrame {
         JTextField txtKap = new JTextField(existing != null ? String.valueOf(existing.getKapasitas()) : "40");
 
         if (existing != null) {
-            for (int i = 0; i < listMataKuliah.size(); i++) if (listMataKuliah.get(i).getKodeMk().equals(existing.getKodeMk())) cmbMk.setSelectedIndex(i);
-            for (int i = 0; i < listDosen.size(); i++) if (listDosen.get(i).getNidn().equals(existing.getNidn())) cmbDsn.setSelectedIndex(i);
-            for (int i = 0; i < listPeriode.size(); i++) if (listPeriode.get(i).getIdPeriode() == existing.getIdPeriode()) cmbPer.setSelectedIndex(i);
+            for (int i = 0; i < allMk.size(); i++) if (allMk.get(i).getKodeMk().equals(existing.getKodeMk())) cmbMk.setSelectedIndex(i);
+            for (int i = 0; i < allDsn.size(); i++) if (allDsn.get(i).getNidn().equals(existing.getNidn())) cmbDsn.setSelectedIndex(i);
+            for (int i = 0; i < allPer.size(); i++) if (allPer.get(i).getIdPeriode() == existing.getIdPeriode()) cmbPer.setSelectedIndex(i);
             cmbHari.setSelectedItem(existing.getHari());
         }
 
@@ -2946,19 +3234,36 @@ public class AdminFrame extends javax.swing.JFrame {
 
         String title = existing == null ? "Tambah Jadwal" : "Ubah Jadwal";
         if (JOptionPane.showConfirmDialog(this, p, title, JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtKelas.getText().trim().isEmpty() || txtRuang.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Kelas dan Ruang wajib diisi.");
+                return;
+            }
             try {
+                LocalTime jamMulai = LocalTime.parse(txtMulai.getText().trim());
+                LocalTime jamSelesai = LocalTime.parse(txtSelesai.getText().trim());
+                if (!jamSelesai.isAfter(jamMulai)) {
+                    JOptionPane.showMessageDialog(this, "Jam selesai harus lebih akhir daripada jam mulai.");
+                    return;
+                }
+                int kapasitas = Integer.parseInt(txtKap.getText().trim());
+                if (kapasitas <= 0) {
+                    JOptionPane.showMessageDialog(this, "Kapasitas harus lebih dari 0.");
+                    return;
+                }
                 Jadwal j = existing != null ? existing : new Jadwal();
                 j.setKodeMk(((MataKuliah) cmbMk.getSelectedItem()).getKodeMk());
                 j.setNidn(((Dosen) cmbDsn.getSelectedItem()).getNidn());
                 j.setIdPeriode(((PeriodeKuliah) cmbPer.getSelectedItem()).getIdPeriode());
                 j.setKelas(txtKelas.getText().trim());
                 j.setHari((String) cmbHari.getSelectedItem());
-                j.setJamMulai(LocalTime.parse(txtMulai.getText().trim()));
-                j.setJamSelesai(LocalTime.parse(txtSelesai.getText().trim()));
+                j.setJamMulai(jamMulai);
+                j.setJamSelesai(jamSelesai);
                 j.setRuang(txtRuang.getText().trim());
-                j.setKapasitas(Integer.parseInt(txtKap.getText().trim()));
+                j.setKapasitas(kapasitas);
                 if (existing == null) jadwalDao.insert(j); else jadwalDao.update(j);
                 loadJadwal();
+                loadKstDetail();
+                loadTugas();
                 refreshDashboard();
             } catch (Exception ex) {
                 showError("Gagal menyimpan jadwal", ex);
@@ -2986,7 +3291,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== KST ====================
     private void loadKst() {
         try {
-            String kw = txtCariKst.getText().trim();
+            String kw = getSearchKeyword(txtCariKst);
             listKst = kw.isEmpty() ? kstDao.findAll() : kstDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) TblKst.getModel();
             m.setRowCount(0);
@@ -2999,12 +3304,21 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahKst() {
-        if (listMahasiswa.isEmpty() || listPeriode.isEmpty()) {
+        List<Mahasiswa> allMhs;
+        List<PeriodeKuliah> allPer;
+        try {
+            allMhs = mahasiswaDao.findAll();
+            allPer = periodeDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data referensi KST", ex);
+            return;
+        }
+        if (allMhs.isEmpty() || allPer.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Pastikan Mahasiswa dan Periode sudah tersedia.");
             return;
         }
-        JComboBox<Mahasiswa> cmbMhs = new JComboBox<>(listMahasiswa.toArray(new Mahasiswa[0]));
-        JComboBox<PeriodeKuliah> cmbPer = new JComboBox<>(listPeriode.toArray(new PeriodeKuliah[0]));
+        JComboBox<Mahasiswa> cmbMhs = new JComboBox<>(allMhs.toArray(new Mahasiswa[0]));
+        JComboBox<PeriodeKuliah> cmbPer = new JComboBox<>(allPer.toArray(new PeriodeKuliah[0]));
         JTextField txtTgl = new JTextField(LocalDate.now().toString());
         JPanel p = new JPanel(new GridLayout(0, 2, 6, 6));
         p.add(new JLabel("Mahasiswa:")); p.add(cmbMhs);
@@ -3032,11 +3346,20 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Pilih KST terlebih dahulu.");
             return;
         }
+        List<Mahasiswa> allMhs;
+        List<PeriodeKuliah> allPer;
+        try {
+            allMhs = mahasiswaDao.findAll();
+            allPer = periodeDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data referensi KST", ex);
+            return;
+        }
         Kst k = listKst.get(row);
-        JComboBox<Mahasiswa> cmbMhs = new JComboBox<>(listMahasiswa.toArray(new Mahasiswa[0]));
-        for (int i = 0; i < listMahasiswa.size(); i++) if (listMahasiswa.get(i).getNim().equals(k.getNim())) cmbMhs.setSelectedIndex(i);
-        JComboBox<PeriodeKuliah> cmbPer = new JComboBox<>(listPeriode.toArray(new PeriodeKuliah[0]));
-        for (int i = 0; i < listPeriode.size(); i++) if (listPeriode.get(i).getIdPeriode() == k.getIdPeriode()) cmbPer.setSelectedIndex(i);
+        JComboBox<Mahasiswa> cmbMhs = new JComboBox<>(allMhs.toArray(new Mahasiswa[0]));
+        for (int i = 0; i < allMhs.size(); i++) if (allMhs.get(i).getNim().equals(k.getNim())) cmbMhs.setSelectedIndex(i);
+        JComboBox<PeriodeKuliah> cmbPer = new JComboBox<>(allPer.toArray(new PeriodeKuliah[0]));
+        for (int i = 0; i < allPer.size(); i++) if (allPer.get(i).getIdPeriode() == k.getIdPeriode()) cmbPer.setSelectedIndex(i);
         JTextField txtTgl = new JTextField(k.getTglIsi() != null ? k.getTglIsi().toString() : LocalDate.now().toString());
         JPanel p = new JPanel(new GridLayout(0, 2, 6, 6));
         p.add(new JLabel("Mahasiswa:")); p.add(cmbMhs);
@@ -3050,6 +3373,8 @@ public class AdminFrame extends javax.swing.JFrame {
                 k.setTglIsi(LocalDate.parse(txtTgl.getText().trim()));
                 kstDao.update(k);
                 loadKst();
+                loadKstDetail();
+                refreshDashboard();
             } catch (Exception ex) {
                 showError("Gagal mengubah KST", ex);
             }
@@ -3077,7 +3402,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== KST DETAIL ====================
     private void loadKstDetail() {
         try {
-            String kw = txtCariKstDetail.getText().trim();
+            String kw = getSearchKeyword(txtCariKstDetail);
             listKstDetail = kw.isEmpty() ? kstDao.findAllDetails() : kstDao.searchDetails(kw);
             DefaultTableModel m = (DefaultTableModel) TblKstDetail.getModel();
             m.setRowCount(0);
@@ -3095,13 +3420,22 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahKstDetail() {
-        if (listKst.isEmpty() || listJadwal.isEmpty()) {
+        List<Kst> allKst;
+        List<Jadwal> allJadwal;
+        try {
+            allKst = kstDao.findAll();
+            allJadwal = jadwalDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data KST / Jadwal", ex);
+            return;
+        }
+        if (allKst.isEmpty() || allJadwal.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Pastikan KST dan Jadwal sudah tersedia.");
             return;
         }
         JComboBox<String> cmbKst = new JComboBox<>();
-        for (Kst k : listKst) cmbKst.addItem(k.getIdKst() + " - " + k.getNim() + " " + k.getNamaMahasiswa());
-        JComboBox<Jadwal> cmbJad = new JComboBox<>(listJadwal.toArray(new Jadwal[0]));
+        for (Kst k : allKst) cmbKst.addItem(k.getIdKst() + " - " + k.getNim() + " " + k.getNamaMahasiswa());
+        JComboBox<Jadwal> cmbJad = new JComboBox<>(allJadwal.toArray(new Jadwal[0]));
         JTextField txtNilai = new JTextField();
         JPanel p = new JPanel(new GridLayout(0, 2, 6, 6));
         p.add(new JLabel("KST:")); p.add(cmbKst);
@@ -3110,11 +3444,20 @@ public class AdminFrame extends javax.swing.JFrame {
 
         if (JOptionPane.showConfirmDialog(this, p, "Tambah KST Detail", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
             try {
-                Kst k = listKst.get(cmbKst.getSelectedIndex());
+                Kst k = allKst.get(cmbKst.getSelectedIndex());
                 Jadwal j = (Jadwal) cmbJad.getSelectedItem();
+                if (kstDao.existsDetail(k.getIdKst(), j.getIdJadwal())) {
+                    JOptionPane.showMessageDialog(this, "Jadwal tersebut sudah ada pada KST ini.");
+                    return;
+                }
                 Double nilai = txtNilai.getText().trim().isEmpty() ? null : Double.parseDouble(txtNilai.getText().trim());
+                if (nilai != null && (nilai < 0 || nilai > 100)) {
+                    JOptionPane.showMessageDialog(this, "Nilai harus antara 0 sampai 100.");
+                    return;
+                }
                 kstDao.insertDetail(new KstDetail(0, k.getIdKst(), j.getIdJadwal(), nilai));
                 loadKstDetail();
+                loadJadwal();
                 refreshDashboard();
             } catch (Exception ex) {
                 showError("Gagal menambah KST Detail", ex);
@@ -3134,6 +3477,10 @@ public class AdminFrame extends javax.swing.JFrame {
         if (val == null) return;
         try {
             Double nilai = val.trim().isEmpty() ? null : Double.parseDouble(val.trim());
+            if (nilai != null && (nilai < 0 || nilai > 100)) {
+                JOptionPane.showMessageDialog(this, "Nilai harus antara 0 sampai 100.");
+                return;
+            }
             kstDao.updateNilaiAngka(kd.getIdKstDetail(), nilai);
             loadKstDetail();
             refreshDashboard();
@@ -3153,6 +3500,7 @@ public class AdminFrame extends javax.swing.JFrame {
         try {
             kstDao.deleteDetail(kd.getIdKstDetail());
             loadKstDetail();
+            loadJadwal();
             refreshDashboard();
         } catch (SQLException ex) {
             showError("Gagal menghapus KST Detail", ex);
@@ -3162,7 +3510,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== TUGAS ====================
     private void loadTugas() {
         try {
-            String kw = txtCariTugas.getText().trim();
+            String kw = getSearchKeyword(txtCariTugas);
             listTugas = kw.isEmpty() ? tugasDao.findAll() : tugasDao.search(kw);
             DefaultTableModel m = (DefaultTableModel) TblJadwalKelas10.getModel();
             m.setRowCount(0);
@@ -3181,10 +3529,6 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahTugas() {
-        if (listJadwal.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Tambahkan Jadwal terlebih dahulu.");
-            return;
-        }
         showTugasDialog(null);
     }
 
@@ -3198,9 +3542,20 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void showTugasDialog(Tugas existing) {
-        JComboBox<Jadwal> cmbJad = new JComboBox<>(listJadwal.toArray(new Jadwal[0]));
+        List<Jadwal> allJadwal;
+        try {
+            allJadwal = jadwalDao.findAll();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data jadwal", ex);
+            return;
+        }
+        if (allJadwal.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Tambahkan Jadwal terlebih dahulu.");
+            return;
+        }
+        JComboBox<Jadwal> cmbJad = new JComboBox<>(allJadwal.toArray(new Jadwal[0]));
         if (existing != null) {
-            for (int i = 0; i < listJadwal.size(); i++) if (listJadwal.get(i).getIdJadwal() == existing.getIdJadwal()) cmbJad.setSelectedIndex(i);
+            for (int i = 0; i < allJadwal.size(); i++) if (allJadwal.get(i).getIdJadwal() == existing.getIdJadwal()) cmbJad.setSelectedIndex(i);
         }
         JTextField txtJudul = new JTextField(existing != null ? existing.getJudul() : "");
         JTextField txtDesk = new JTextField(existing != null ? existing.getDeskripsi() : "");
@@ -3214,6 +3569,10 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("Batas (yyyy-MM-dd HH:mm):")); p.add(txtBatas);
 
         if (JOptionPane.showConfirmDialog(this, p, existing == null ? "Tambah Tugas" : "Ubah Tugas", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            if (txtJudul.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Judul tugas wajib diisi.");
+                return;
+            }
             try {
                 Tugas t = existing != null ? existing : new Tugas();
                 t.setIdJadwal(((Jadwal) cmbJad.getSelectedItem()).getIdJadwal());
@@ -3222,6 +3581,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 t.setBatasKumpul(LocalDateTime.parse(txtBatas.getText().trim(), DT_FMT));
                 if (existing == null) tugasDao.insert(t); else tugasDao.update(t);
                 loadTugas();
+                loadPengumpulan();
             } catch (Exception ex) {
                 showError("Gagal menyimpan tugas", ex);
             }
@@ -3239,6 +3599,7 @@ public class AdminFrame extends javax.swing.JFrame {
         try {
             tugasDao.delete(t.getIdTugas());
             loadTugas();
+            loadPengumpulan();
         } catch (SQLException ex) {
             showError("Gagal menghapus tugas", ex);
         }
@@ -3247,7 +3608,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== PENGUMPULAN TUGAS ====================
     private void loadPengumpulan() {
         try {
-            String kw = txtCariPengumpulanTugas.getText().trim();
+            String kw = getSearchKeyword(txtCariPengumpulanTugas);
             listPengumpulan = kw.isEmpty() ? tugasDao.findAllPengumpulan() : tugasDao.searchPengumpulan(kw);
             DefaultTableModel m = (DefaultTableModel) TblPengumpulanTugas.getModel();
             m.setRowCount(0);
@@ -3267,13 +3628,22 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void tambahPengumpulan() {
-        if (listTugas.isEmpty() || listKstDetail.isEmpty()) {
+        List<Tugas> allTugas;
+        List<KstDetail> allDetail;
+        try {
+            allTugas = tugasDao.findAll();
+            allDetail = kstDao.findAllDetails();
+        } catch (SQLException ex) {
+            showError("Gagal memuat data Tugas / KST Detail", ex);
+            return;
+        }
+        if (allTugas.isEmpty() || allDetail.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Pastikan Tugas dan KST Detail sudah tersedia.");
             return;
         }
-        JComboBox<Tugas> cmbTugas = new JComboBox<>(listTugas.toArray(new Tugas[0]));
+        JComboBox<Tugas> cmbTugas = new JComboBox<>(allTugas.toArray(new Tugas[0]));
         JComboBox<String> cmbDetail = new JComboBox<>();
-        for (KstDetail kd : listKstDetail) cmbDetail.addItem(kd.getIdKstDetail() + " - " + kd.getNim() + " (" + kd.getKodeMk() + ")");
+        for (KstDetail kd : allDetail) cmbDetail.addItem(kd.getIdKstDetail() + " - " + kd.getNim() + " (" + kd.getKodeMk() + ")");
         JTextField txtJawaban = new JTextField();
         JTextField txtNilai = new JTextField();
         JPanel p = new JPanel(new GridLayout(0, 2, 6, 6));
@@ -3285,8 +3655,12 @@ public class AdminFrame extends javax.swing.JFrame {
         if (JOptionPane.showConfirmDialog(this, p, "Tambah Pengumpulan Tugas", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
             try {
                 Tugas t = (Tugas) cmbTugas.getSelectedItem();
-                KstDetail kd = listKstDetail.get(cmbDetail.getSelectedIndex());
+                KstDetail kd = allDetail.get(cmbDetail.getSelectedIndex());
                 Double nilai = txtNilai.getText().trim().isEmpty() ? null : Double.parseDouble(txtNilai.getText().trim());
+                if (nilai != null && (nilai < 0 || nilai > 100)) {
+                    JOptionPane.showMessageDialog(this, "Nilai tugas harus antara 0 sampai 100.");
+                    return;
+                }
                 tugasDao.insertPengumpulan(new PengumpulanTugas(0, t.getIdTugas(), kd.getIdKstDetail(), LocalDateTime.now(), txtJawaban.getText().trim(), nilai));
                 loadPengumpulan();
             } catch (Exception ex) {
@@ -3310,8 +3684,13 @@ public class AdminFrame extends javax.swing.JFrame {
 
         if (JOptionPane.showConfirmDialog(this, p, "Ubah Pengumpulan Tugas", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
             try {
+                Double nilai = txtNilai.getText().trim().isEmpty() ? null : Double.parseDouble(txtNilai.getText().trim());
+                if (nilai != null && (nilai < 0 || nilai > 100)) {
+                    JOptionPane.showMessageDialog(this, "Nilai tugas harus antara 0 sampai 100.");
+                    return;
+                }
                 pt.setJawaban(txtJawaban.getText().trim());
-                pt.setNilaiTugas(txtNilai.getText().trim().isEmpty() ? null : Double.parseDouble(txtNilai.getText().trim()));
+                pt.setNilaiTugas(nilai);
                 tugasDao.updatePengumpulan(pt);
                 loadPengumpulan();
             } catch (Exception ex) {
@@ -3339,7 +3718,7 @@ public class AdminFrame extends javax.swing.JFrame {
     // ==================== PENGGUNA ====================
     private void loadUsers() {
         try {
-            String kw = txtCariPengguna.getText().trim();
+            String kw = getSearchKeyword(txtCariPengguna);
             String role = CmbRole.getSelectedItem() != null ? CmbRole.getSelectedItem().toString() : "Semua";
             String roleFilter = "Semua".equalsIgnoreCase(role) ? "" : role;
             listUser = (kw.isEmpty() && roleFilter.isEmpty()) ? userDao.findAll() : userDao.search(kw, roleFilter);
@@ -3381,9 +3760,25 @@ public class AdminFrame extends javax.swing.JFrame {
         p.add(new JLabel("NIDN (jika Dosen):")); p.add(txtNidn);
 
         if (JOptionPane.showConfirmDialog(this, p, existing == null ? "Tambah Pengguna" : "Ubah Pengguna", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            String username = txtUser.getText().trim();
+            if (username.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Username wajib diisi.");
+                return;
+            }
+            String role = (String) cmbRole.getSelectedItem();
+            String nim = txtNim.getText().trim();
+            String nidn = txtNidn.getText().trim();
+            if ("Mahasiswa".equalsIgnoreCase(role) && nim.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "NIM wajib diisi untuk role Mahasiswa.");
+                return;
+            }
+            if ("Dosen".equalsIgnoreCase(role) && nidn.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "NIDN wajib diisi untuk role Dosen.");
+                return;
+            }
             try {
                 User u = existing != null ? existing : new User();
-                u.setUsername(txtUser.getText().trim());
+                u.setUsername(username);
                 String rawPass = new String(txtPass.getPassword());
                 if (!rawPass.isEmpty()) {
                     u.setPasswordHash(PasswordHasher.hash(rawPass));
@@ -3391,9 +3786,9 @@ public class AdminFrame extends javax.swing.JFrame {
                     JOptionPane.showMessageDialog(this, "Password wajib diisi untuk pengguna baru.");
                     return;
                 }
-                u.setRole((String) cmbRole.getSelectedItem());
-                u.setNim(txtNim.getText().trim().isEmpty() ? null : txtNim.getText().trim());
-                u.setNidn(txtNidn.getText().trim().isEmpty() ? null : txtNidn.getText().trim());
+                u.setRole(role);
+                u.setNim("Mahasiswa".equalsIgnoreCase(role) ? nim : null);
+                u.setNidn("Dosen".equalsIgnoreCase(role) ? nidn : null);
                 if (existing == null) userDao.insert(u); else userDao.update(u);
                 loadUsers();
             } catch (SQLException ex) {

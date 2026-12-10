@@ -271,6 +271,35 @@ public class TugasDao implements GenericDao<Tugas, Integer> {
         return list;
     }
 
+    public List<PengumpulanTugas> findPengumpulanByTugas(int idTugas) throws SQLException {
+        String sql = PENGUMPULAN_SELECT + "WHERE pt.id_tugas = ? ORDER BY k.nim";
+        List<PengumpulanTugas> list = new ArrayList<>();
+        try (Connection conn = DbConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idTugas);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapPengumpulan(rs));
+                }
+            }
+        }
+        return list;
+    }
+
+    public boolean updateNilaiTugas(int idPengumpulan, Double nilaiTugas) throws SQLException {
+        String sql = "UPDATE pengumpulan_tugas SET nilai_tugas = ? WHERE id_pengumpulan = ?";
+        try (Connection conn = DbConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            if (nilaiTugas != null) {
+                ps.setDouble(1, nilaiTugas);
+            } else {
+                ps.setNull(1, Types.DECIMAL);
+            }
+            ps.setInt(2, idPengumpulan);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
     public PengumpulanTugas findPengumpulanByTugasAndDetail(int idTugas, int idKstDetail) throws SQLException {
         String sql = PENGUMPULAN_SELECT + "WHERE pt.id_tugas = ? AND pt.id_kst_detail = ? LIMIT 1";
         try (Connection conn = DbConnection.getConnection();
